@@ -7,11 +7,19 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04   # newer runners no longer ship Python 3.9
+            python: "3.9"
+          - os: ubuntu-latest
+            python: "3.x"
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.9"
+          python-version: ${{ matrix.python }}
       - run: python3 evals/test_gate.py
       - run: python3 scripts/build_docs.py --check
