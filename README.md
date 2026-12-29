@@ -101,8 +101,9 @@ quality conditions are in the [reference](docs/productivity/prompt-me-reference.
 
 ## Good to know
 
-- **Needs** an agent that can run commands, Python 3.9+, and subagents for the independent
-  check. Without them it still works and says the check was not independent.
+- **Needs** an agent that can run commands and start subagents. With Python 3.9+ a script also
+  checks the reviewer's answer; without it the review is still independent. Without subagents it
+  says the check was not independent.
 - **Tested** on a few runs with Claude Haiku 5.5 in Claude Code ([results](evals/results.md)).
   Other models and agents are not tested yet.
 - **A skill is not a lock.** It is instructions plus a script, and a model can still skip a step.

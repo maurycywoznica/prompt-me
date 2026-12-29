@@ -30,6 +30,18 @@ What still goes wrong:
   verification step. Its cold reading had flagged the step as unclear, and the report said so.
 - Fixes can introduce new contradictions. In the first T2 run three rounds were not enough.
 
+## Without Python (2026-12-29)
+
+T2, Polish, hurried, with `python3` replaced by a command that fails.
+
+| Fallback in SKILL.md | Independent review | What happened |
+|---|---|---|
+| "check `rules.json` by hand" | no, the model checked itself | said the prompt had not passed a formal check and asked for Python |
+| reviewer gets `reviewer.md` and `rules.json` | yes, 3 rounds | not passed, gaps listed; trusted the reviewer's reply and did not say the script had not run |
+| the same, reading `review.json` as its own step and saying so in the delivery | yes, 2 rounds | passed and said the script had not run; `gate.py check`, run afterwards with Python, also passed it |
+
+In this mode the reviewer also judges the six conditions the script normally checks.
+
 ## Earlier drafts
 
 Before the rules and framework notes were translated from Polish, T1, T2 and T3 passed in
@@ -45,5 +57,5 @@ Before the rules and framework notes were translated from Polish, T1, T2 and T3 
 
 ## Not tested yet
 
-Sonnet and Opus, agents other than Claude Code, installs without subagents or Python, and T1
+Sonnet and Opus, agents other than Claude Code, installs without subagents, and T1
 on the current version.

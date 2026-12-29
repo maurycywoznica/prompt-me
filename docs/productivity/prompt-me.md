@@ -104,8 +104,9 @@ Yes: "use RISEN". It says if another one fits better.
 One extra subagent run per review round, usually one to three rounds.
 
 **My agent has no subagents, or there is no Python.**
-It still works: the agent reviews the prompt itself, or goes through the conditions by hand, and
-tells you the check was not independent.
+Without Python a separate agent still does the review; only the script's checks on it are
+skipped, and it tells you. Without subagents the agent reviews the prompt itself and says the
+check was not independent.
 
 **Does it read my files to fill gaps?**
 Only files you point it to. It asks instead of exploring your computer or accounts.

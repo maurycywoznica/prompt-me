@@ -32,8 +32,9 @@ Spieszysz się? I tak padnie jedno pytanie, to, przy którym zły strzał kosztu
 
 ## Warto wiedzieć
 
-- Potrzebny agent uruchamiający polecenia, Python 3.9+ i podagenci do niezależnej oceny.
-  Bez nich skill działa i mówi, że ocena nie była niezależna.
+- Potrzebny agent, który uruchamia polecenia i podagentów. Python 3.9+ dokłada skrypt sprawdzający
+  odpowiedź recenzenta; bez niego ocena dalej jest niezależna. Bez podagentów skill mówi wprost,
+  że ocena nie była niezależna.
 - Przetestowany na razie na kilku przebiegach z Claude Haiku 5.5 w Claude Code.
 - Skill to instrukcja i skrypt, nie kłódka: model nadal może pominąć krok.
 

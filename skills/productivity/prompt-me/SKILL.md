@@ -97,7 +97,22 @@ Then act on the result:
 The cold reader's guesses are not rules, but each one is either a question or a fix.
 
 No subagents available: follow `review-task.md` yourself and say the check was a
-self-check, not an independent one. No Python: check `rules.json` by hand and say so.
+self-check, not an independent one.
+
+No Python: the review stays independent. The script only prepares the task and checks the
+answer, so do its part by hand:
+
+1. Start a new subagent with only this, paths filled in:
+
+   > Read `<skill>/reviewer.md` and follow it. `{prompt.md}` is
+   > `.prompt-me/<short-name>/prompt.md` and `{review.json}` is
+   > `.prompt-me/<short-name>/review.json`. `{rules.md}` is `<skill>/rules.json`: judge the
+   > conditions in `global_rule_ids` and those `role_rules` gives the roles of the filled fields
+   > (`<skill>/frameworks/<key>.json` names each field's roles).
+
+2. Read the `review.json` file itself, not only the reviewer's reply. Every quote must really be
+   in the prompt and no condition may be missing, or ask for a new review. The result is FAIL if
+   a condition marked `blocking` fails.
 
 ## 5. Deliver
 
@@ -108,4 +123,4 @@ In the person's language, in this order:
 3. What you assumed with their "ok", so they can correct it.
 4. The check result: passed or not, by an independent reviewer or not, and every unmet
    condition in plain words (no rule codes, no script names) with what they would need to
-   tell you to close it.
+   tell you to close it. Without Python, also say that the automatic checks did not run.
