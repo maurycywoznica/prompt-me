@@ -28,7 +28,7 @@ For a throwaway question to a chat window, just ask the question.
 ## What happens
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[You ask for a prompt] --> B[Picks 1 of 10 frameworks]
     B --> C[Asks one question]
     C -->|more to learn| C

@@ -49,11 +49,10 @@ and told the agent to act without asking.
 
 prompt-me fixes that in three moves:
 
-| | |
-|---|---|
-| **It asks first** | One question at a time, each with a suggested answer. "ok" is enough. |
-| **It uses a framework** | 10 to choose from, picked for your task and explained in one line. |
-| **Someone else checks** | A reviewer that never saw your chat must quote the prompt to pass it, and a script verifies every quote. |
+- **It asks first.** One question at a time, each with a suggested answer. "ok" is enough.
+- **It uses a framework.** 10 to choose from, picked for your task and explained in one line.
+- **Someone else checks.** A reviewer that never saw your chat must quote the prompt to pass
+  it, and a script verifies every quote.
 
 ## What it looks like
 
@@ -79,7 +78,7 @@ Two more questions later, the prompt was written and passed the check on the sec
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[You ask for a prompt] --> B[Picks 1 of 10 frameworks]
     B --> C[Asks one question]
     C -->|more to learn| C
