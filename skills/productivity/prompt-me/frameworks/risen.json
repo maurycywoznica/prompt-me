@@ -1,0 +1,115 @@
+{
+  "key": "risen",
+  "name": "RISEN",
+  "when_to_use": "Tasks that need defined stages, a clear end and constraints. Steps describe the work and how its results are checked; they don't ask the model to reveal its internal reasoning. Don't impose steps the user doesn't need.",
+  "variant": "Role, Instructions, Steps, End goal, Narrowing.",
+  "source_url": "https://www.thepromptwarrior.com/p/5-prompt-frameworks-level-prompts",
+  "fields": [
+    {
+      "id": "risen-r",
+      "token": "R",
+      "label": "Role",
+      "help": "Who does the task?",
+      "example": "You analyze the notes from a project meeting.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the perspective and decision criteria of whoever works through the task's steps.",
+        "not_here": "Client data, sources and subagent instructions (they belong in `I — Instructions` and `N — Narrowing`) or the order of steps (`S — Steps`).",
+        "when_empty": "When the task is purely procedural and all decision criteria follow directly from `S — Steps` and `N — Narrowing`.",
+        "bad": "You're an agency auditor working for shop X, with Haiku subagents.",
+        "good": "You assess the shop like a quality inspector before an audit: find gaps in job records first, then check each claim against the invoice."
+      }
+    },
+    {
+      "id": "risen-i",
+      "token": "I",
+      "label": "Instructions",
+      "help": "What task should be done?",
+      "example": "Extract agreements and open issues from the pasted notes.",
+      "required": true,
+      "roles": [
+        "goal",
+        "context"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [
+        "GOAL-2"
+      ],
+      "guidance": {
+        "purpose": "Defines the main task (what should be produced) along with the necessary sources and background (RISEN has no separate Context field).",
+        "not_here": "A numbered order of stages (`S — Steps`), hard prohibitions (`N — Narrowing`) or output format (`E — End goal`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Go through the shop's meeting notes and pull out something interesting. By the way, meetings are important for the team.",
+        "good": "From the pasted notes of the shop meeting (`{NOTES}`), extract all decisions made, tasks assigned and open questions."
+      }
+    },
+    {
+      "id": "risen-s",
+      "token": "S",
+      "label": "Steps",
+      "help": "Does the work need to follow a specific order?",
+      "example": "Separate decisions, commitments and questions, then make sections.",
+      "required": false,
+      "roles": [
+        "steps"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Imposes an order of actions and result checkpoints where order actually changes the outcome.",
+        "not_here": "A description of the role itself (`R — Role`), general background (`I — Instructions`) or prohibitions unrelated to order (`N — Narrowing`).",
+        "when_empty": "When the task has a single stage and order doesn't matter.",
+        "bad": "1. Think step by step. 2. Analyze the notes carefully. 3. Make a good summary.",
+        "good": "1. List every sentence in the source with a date or a name. 2. Separate decisions from unanswered questions. 3. Check that every task has an owner and a deadline; mark gaps `MISSING`."
+      }
+    },
+    {
+      "id": "risen-e",
+      "token": "E",
+      "label": "End goal",
+      "help": "How do you recognize that the task is finished?",
+      "example": "Each commitment has an owner and deadline, or says which is missing.",
+      "required": false,
+      "roles": [
+        "goal",
+        "format"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [
+        "GOAL-1"
+      ],
+      "guidance": {
+        "purpose": "Sets a checkable completion criterion (“done when”) and the target shape of the finished artifact.",
+        "not_here": "Intermediate steps (`S — Steps`), input examples (RISEN has no field for examples) or tool prohibitions (`N — Narrowing`).",
+        "when_empty": "When a simple form and completeness condition already fit unambiguously in `I — Instructions` (don't leave it empty in complex RISEN tasks).",
+        "bad": "The result should be a great, helpful summary.",
+        "good": "Three Markdown sections: Decisions, Commitments (table: task | who | deadline), Open questions. Done when every item quotes the notes and any missing owner or deadline is marked `MISSING`."
+      }
+    },
+    {
+      "id": "risen-n",
+      "token": "N",
+      "label": "Narrowing",
+      "help": "What is out of scope?",
+      "example": "Don't add unagreed dates or tasks nobody raised at the meeting.",
+      "required": false,
+      "roles": [
+        "rules"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Narrows the scope of work: what is out of scope, what must not be done and which limits apply.",
+        "not_here": "Main execution steps (`S — Steps`) or a positive description of the goal (`I — Instructions`, `E — End goal`).",
+        "when_empty": "Only when the task has no limits on scope, length or safety.",
+        "bad": "Don't write badly; keep quality high.",
+        "good": "Don't add deadlines or tasks that aren't in the notes. Max 350 words. Don't email the summary; only save it locally to `results/summary.md`."
+      }
+    }
+  ]
+}

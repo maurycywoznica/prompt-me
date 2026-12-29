@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="t d">
+  <title id="t">/prompt-me: Stop prompting. Let it prompt you.</title>
+  <desc id="d">An agent asks one question with a suggested answer, the person says ok, and an independent check passes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14181f"/>
+      <stop offset="1" stop-color="#0b0e13"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1278" height="418" rx="22" fill="url(#bg)" stroke="#2b313b" stroke-width="2"/>
+  <rect x="1" y="1" width="1278" height="418" rx="22" fill="url(#glow)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="76" y="104" font-size="17" letter-spacing="3" fill="#8b949e">AGENT SKILL</text>
+    <text x="72" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="92" font-weight="700" fill="#f0f3f6"><tspan fill="#ff8a3d">/</tspan>prompt-me</text>
+    <text x="76" y="272" font-size="36" font-weight="600" fill="#f0f3f6">Stop prompting. Let it prompt you.</text>
+    <text x="76" y="322" font-size="20" fill="#8b949e">One question at a time · 10 frameworks · an independent check</text>
+
+    <!-- the question -->
+    <rect x="768" y="62" width="440" height="132" rx="18" fill="#1b212b" stroke="#2f3743"/>
+    <text x="794" y="100" font-size="23" fill="#f0f3f6">Who reads the result, and</text>
+    <text x="794" y="130" font-size="23" fill="#f0f3f6">what will they do with it?</text>
+    <text x="794" y="170" font-size="17" fill="#ff8a3d">Suggested: the shop owner, on a phone</text>
+
+    <!-- the answer -->
+    <rect x="1108" y="214" width="100" height="56" rx="18" fill="#ff8a3d"/>
+    <text x="1158" y="251" font-size="24" font-weight="700" text-anchor="middle" fill="#14181f">ok</text>
+
+    <!-- the check -->
+    <rect x="768" y="292" width="440" height="84" rx="16" fill="#10231a" stroke="#2ea043"/>
+    <circle cx="806" cy="334" r="15" fill="#2ea043"/>
+    <path d="M799 334 l5 5 l9 -10" fill="none" stroke="#0b0e13" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="838" y="327" font-size="20" fill="#aef0bd">Checked by a reviewer</text>
+    <text x="838" y="355" font-size="20" fill="#aef0bd">that never saw the chat</text>
+  </g>
+</svg>

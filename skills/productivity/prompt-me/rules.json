@@ -1,0 +1,432 @@
+{
+  "rules_version": "v1.0-2026-12-24",
+  "roles": [
+    "role",
+    "goal",
+    "context",
+    "rules",
+    "steps",
+    "examples",
+    "format",
+    "style",
+    "tone",
+    "audience"
+  ],
+  "role_rules": {
+    "role": [
+      "ROLE-1",
+      "ROLE-2"
+    ],
+    "goal": [
+      "GOAL-1",
+      "GOAL-2"
+    ],
+    "context": [
+      "CONTEXT-1"
+    ],
+    "rules": [
+      "RULES-3",
+      "RULES-1",
+      "RULES-2"
+    ],
+    "steps": [
+      "STEPS-2",
+      "STEPS-1"
+    ],
+    "examples": [
+      "EXAMPLE-1",
+      "EXAMPLE-2",
+      "EXAMPLE-3"
+    ],
+    "format": [
+      "FORMAT-1",
+      "FORMAT-2"
+    ],
+    "style": [
+      "STYLE-1"
+    ],
+    "tone": [
+      "TONE-1"
+    ],
+    "audience": [
+      "AUDIENCE-1"
+    ]
+  },
+  "global_rule_ids": [
+    "STRUCTURE-1",
+    "STRUCTURE-2",
+    "WHOLE-1",
+    "STRUCTURE-3",
+    "WHOLE-2",
+    "WHOLE-3",
+    "WHOLE-4",
+    "HANDOFF-1",
+    "HANDOFF-2",
+    "HANDOFF-3"
+  ],
+  "rules": [
+    {
+      "id": "STRUCTURE-1",
+      "kind": "script",
+      "blocking": true,
+      "scope": "global",
+      "role": "",
+      "condition": "The prompt splits cleanly into the fields of the chosen framework (headings `## R — Role`, `## [R] Role` or `<role>` tags) and every required field is filled.",
+      "check": "The script splits the text on those headings. When it recognises none, it reports that it cannot split the prompt instead of listing every field as empty.",
+      "bad": "Running text with no field headings, or an empty required goal field (`O` in ROCKET).",
+      "good": "Every section opens with a recognised heading such as `## O — Goal`, and the required field is filled."
+    },
+    {
+      "id": "STRUCTURE-2",
+      "kind": "script",
+      "blocking": true,
+      "scope": "global",
+      "role": "",
+      "condition": "A finished prompt has no unfilled placeholders (`[fill in]`, `[TODO]`, `TBD`, `???`, `<insert …>`, `[e.g. …]`, `[a / b]`) and no field example copied word for word.",
+      "check": "The script looks for placeholder patterns outside the closing input-data section, and compares each field with the framework's example. A marker the executor is told to write goes in `backticks`.",
+      "bad": "\"The reader is [insert client name] and the budget is TODO.\"",
+      "good": "\"The reader is the owner of a car repair shop. The shop name arrives as `{SHOP_NAME}` in the Input data section at the end.\""
+    },
+    {
+      "id": "WHOLE-1",
+      "kind": "script",
+      "blocking": true,
+      "scope": "global",
+      "role": "",
+      "condition": "The same file or script is not given two conflicting paths (such as `reports/summary.md` and `results/summary.md`), unless a sentence explicitly moves or copies it between them.",
+      "check": "The script groups file paths by file name, skips generic names and sentences about copying or moving, and reports a name that appears under two or more different folders.",
+      "bad": "Goal: \"Save `results/tyre-report.md`\". Template: \"Deliver `drafts/tyre-report.md`\".",
+      "good": "Both sections use the same path: `results/tyre-report.md`."
+    },
+    {
+      "id": "STRUCTURE-3",
+      "kind": "script",
+      "blocking": false,
+      "scope": "global",
+      "role": "",
+      "condition": "The main sections of one prompt use a single heading style (`## R — Role` is not mixed with `<goal>`).",
+      "check": "The script counts how many of the three heading styles appear; more than one is a warning.",
+      "bad": "`## R — Role` at the top, then `<goal>…</goal>` and `## [K] Rules` further down.",
+      "good": "All sections in one style: `## R — Role`, `## O — Goal`, `## C — Context`."
+    },
+    {
+      "id": "RULES-3",
+      "kind": "script",
+      "blocking": false,
+      "scope": "role",
+      "role": "rules",
+      "condition": "The prompt has no empty threats, promised tips or shouted capitals (`CRITICAL: YOU MUST`, `ABSOLUTELY NEVER`), which add no quality or make recent models overeager.",
+      "check": "The script detects tip and threat phrases (English and Polish) and runs of shouted commands.",
+      "bad": "\"CRITICAL: YOU MUST check every table! I will tip you $200 if you make no mistakes, otherwise I lose my job.\"",
+      "good": "\"Check every table before delivering. When data is missing, write `MISSING`.\""
+    },
+    {
+      "id": "STEPS-2",
+      "kind": "script",
+      "blocking": false,
+      "scope": "role",
+      "role": "steps",
+      "condition": "The prompt has no bare \"think step by step\" and no demand to reveal the model's internal reasoning.",
+      "check": "The script detects phrases such as \"think step by step\" or \"show your chain of thought\" (English and Polish).",
+      "bad": "\"Think step by step and write out your full internal reasoning before you answer.\"",
+      "good": "\"First compare the cost table with the complaints list, then list the 3 largest deviations.\""
+    },
+    {
+      "id": "ROLE-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "role",
+      "condition": "The role field says what the executor knows about this kind of work, or which perspective or criterion it applies, in a way that actually changes its decisions. A job title alone does not count.",
+      "check": "Which sentence in the role field would make the executor decide differently, or use another criterion, than anyone else with that job title? Quote it. A title, years of experience, a company name or \"you are an expert\" alone is a fail. (An empty optional role field is n/a.)",
+      "bad": "\"You are an experienced car mechanic with 15 years in the trade.\"",
+      "good": "\"A customer describes a sound, not a fault, so you first ask when it can be heard and separate the symptom from your guess before suggesting a new part.\""
+    },
+    {
+      "id": "ROLE-2",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "role",
+      "condition": "The role field holds nothing that belongs in another field of this framework: data about this particular client or job (client's company, dates, town), file lists, or rules for tools and subagents (when the framework has a context, instructions or rules field).",
+      "check": "Does the role field contain data about one client or job, file paths, or delegation instructions, although the framework has its own field for them? If so, quote the fragment and fail. (In RTF, which has no context or rules field, naming the domain briefly is fine.)",
+      "bad": "\"…you ask about symptoms. You work for Mike's Garage in Leeds, which bought a price-list review on 5 December; give the clicking jobs to a smaller subagent.\"",
+      "good": "\"A customer describes a sound, not a fault, so you first establish when the symptom appears and only then diagnose.\" (Garage data goes in the context, the subagent split in the rules or steps.)"
+    },
+    {
+      "id": "GOAL-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "goal",
+      "condition": "The goal or task field names one clear end product or one concrete action, with a concrete verb. No vague \"help with\", \"sort out\" or \"have a look at\".",
+      "check": "From the goal field alone, is it clear which artefact must exist or which action the model performs, without guessing its form or subject? Quote the sentence with the verb and the product.",
+      "bad": "\"Help me sort out the garage's messages after tyre changes so they are better.\"",
+      "good": "\"Write a text message reminding the customer about the free wheel-nut check 100 km after a tyre change.\""
+    },
+    {
+      "id": "GOAL-2",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "goal",
+      "condition": "The goal (or the end-result field `E` in RISEN) gives a checkable finish criterion (\"done when\", a concrete completeness requirement) that a third person, not only the author, can apply.",
+      "check": "Is there at least one objectively checkable criterion (a number of items, required content of each item, a verification condition)? Quote it. Judgement adjectives alone (\"good, effective, concise, professional\") fail.",
+      "bad": "\"Done when the report is great, substantial, convincing and exactly what the owner needs.\"",
+      "good": "\"Done when each of the 3 recommendations gives the cost from the table, the exact price-list change and how to check the effect after 14 days.\""
+    },
+    {
+      "id": "CONTEXT-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "context",
+      "condition": "The context field holds only information that affects the executor's decisions: no digressions, marketing filler or distractions.",
+      "check": "Does the context field contain obvious noise, a digression, general talk about AI, or a detail that changes no decision in this task? Quote it and fail. (Do not punish short domain facts that narrow tone or scope. Missing facts are judged by HANDOFF-1.)",
+      "bad": "\"The garage opened in 1998, the founder likes classic motorbikes and visits the seaside every year, and AI matters more and more in the car trade. A customer has not collected their car.\"",
+      "good": "\"A customer has not collected their car 48 hours after the service; the yard is full and the terms add a parking fee from day 4.\""
+    },
+    {
+      "id": "RULES-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "rules",
+      "condition": "Rules, limits and key data are concrete, checkable conditions (scope boundaries, numeric thresholds, specific prohibitions, closed lists or formulas), not \"write well and accurately\".",
+      "check": "Could you tell for certain whether a result broke the rule? Quote the most concrete rule when it passes, or the vague wording when it fails. (An empty optional field is n/a.)",
+      "bad": "\"Write professionally, carefully, wisely and so that the reader is satisfied.\"",
+      "good": "\"At most 2 sentences; use only numbers from the attached table; write `no data` instead of estimating; do not blame the customer.\""
+    },
+    {
+      "id": "RULES-2",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "role",
+      "role": "rules",
+      "condition": "Prohibitions about style or form say what to do instead, or briefly why (hard safety or scope limits such as \"do not change the account\" may stand alone).",
+      "check": "Is there a run of bare style prohibitions with no replacement behaviour and no reason? Quote them and fail.",
+      "bad": "\"Do not use long words. Do not write stiffly. Do not use ellipses.\"",
+      "good": "\"Write short sentences, as in a text message. No ellipses, because a voice will read this aloud.\""
+    },
+    {
+      "id": "STEPS-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "steps",
+      "condition": "The steps field sets a real order of work, with dependencies (what exists before the next stage starts) or checkpoints. It is not a list of \"consider, analyse, write well\".",
+      "check": "Does the output of one step, or a check, gate the next one, or are these general slogans with no working order? Quote a concrete step or the empty wording.",
+      "bad": "\"1. Consider the topic. 2. Analyse the data carefully. 3. Prepare a good answer.\"",
+      "good": "\"1. Pull every invoice with a discount over 15% and match the total against the cash report. 2. Only when the totals agree, group discounts by mechanic. 3. List 3 anomalies with invoice numbers.\""
+    },
+    {
+      "id": "EXAMPLE-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "examples",
+      "condition": "The examples field shows a real, concrete pattern (a sample output, an input→output pair or a bad/good pair) that reveals structure and level of detail, not a description of what an example should be like.",
+      "check": "Is there an actual sample text or result, or only a description of it? Quote the example or the description. (An empty optional field is n/a.)",
+      "bad": "\"A sample message should be short, polite and contain a clear request to act.\"",
+      "good": "\"Bad: 'Invalid file.' Good: 'Choose a JPG or PNG photo up to 5 MB and try again.'\""
+    },
+    {
+      "id": "EXAMPLE-2",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "examples",
+      "condition": "Every example marked as good follows the rules, prohibitions, length limit and format set in the other fields.",
+      "check": "Compare only the examples presented as good with the rules and format elsewhere in the prompt. A layout example must follow format and rules, including numeric limits; a fragment explicitly offered only for tone is judged against style rules and prohibitions only. If a good example breaks a rule, quote it and fail. (Examples marked as bad do not count.)",
+      "bad": "Rules: \"At most 1 sentence, no prices or guarantees.\" Good example: \"Brake pads replaced in 2 hours for $299, guaranteed! Visit us! We are always 100% sure!\"",
+      "good": "Same rules: \"Good: 'Replacing brake pads usually takes about 2 hours. Call to agree a time and a quote for your model.'\""
+    },
+    {
+      "id": "EXAMPLE-3",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "role",
+      "role": "examples",
+      "condition": "When there are two or more examples, they share one layout and show different cases (typical and edge, or bad and good) instead of repeating one variant.",
+      "check": "With 2 or more examples: is the layout consistent and are the cases different? Conflicting formatting or the same cliché twice fails. (0 or 1 example is n/a.)",
+      "bad": "Two nearly identical examples written in two different layouts, one as JSON and one as loose text.",
+      "good": "Two examples in one layout: the standard case and the case with missing data."
+    },
+    {
+      "id": "FORMAT-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "role",
+      "role": "format",
+      "condition": "The format or template field sets a concrete structure (kind of artefact, sections, table columns or a JSON schema) and the expected length, so the model guesses neither layout nor size.",
+      "check": "Does the field state the concrete shape of the result (list of sections, column names, schema, e-mail layout and length)? Quote the requirement. \"Readable, nice, clear\" alone fails. (An empty optional field is n/a.)",
+      "bad": "\"Prepare a readable, well-formatted document.\"",
+      "good": "\"An e-mail: subject (up to 60 characters), 2 short paragraphs (120 words in total at most) and 1 sentence asking the reader to pick a date.\""
+    },
+    {
+      "id": "FORMAT-2",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "role",
+      "role": "format",
+      "condition": "In analysis, assessment or decision tasks, the output format does not force a bare schema (such as a `pass/fail` JSON with no room for evidence) that lowers reasoning quality.",
+      "check": "If the task needs analysis or diagnosis, does the format force a rigid structure with no room for reasons, or code wrapped in JSON? Quote it and fail.",
+      "bad": "A fault diagnosis with: \"Return only JSON `{\"diagnosis\": \"…\"}` with no explanation.\"",
+      "good": "\"Return JSON `{\"evidence\": \"…\", \"reasoning\": \"…\", \"diagnosis\": \"…\"}`: write the evidence from the symptoms first and the diagnosis last.\""
+    },
+    {
+      "id": "STYLE-1",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "role",
+      "role": "style",
+      "condition": "The style field describes concrete features of the writing (sentence length, vocabulary, no jargon, a genre or model), not a bare adjective, and in CO-STAR does not drift into emotional tone.",
+      "check": "Does it give features you could recognise in the text, or only empty adjectives (\"good, modern, professional\")? Quote the style description.",
+      "bad": "\"An interesting and professional style.\"",
+      "good": "\"Short sentences in the active voice, plain words instead of trade jargon, conclusion at the start of each paragraph.\""
+    },
+    {
+      "id": "TONE-1",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "role",
+      "role": "tone",
+      "condition": "The tone field shows the intended feel through a concrete relationship, prohibition or sample sentence (\"polite but with a deadline; no apologising\"), not one empty adjective.",
+      "check": "Does it pin the tone down with concrete language behaviour or a prohibition, or only with an adjective (\"professional, nice\")? Quote it.",
+      "bad": "\"A professional and appropriate tone.\"",
+      "good": "\"Calm, factual and informal; no blaming the customer for the missing photo and no overdone apologies.\""
+    },
+    {
+      "id": "AUDIENCE-1",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "role",
+      "role": "audience",
+      "condition": "The audience field says who reads the text, what they know about the subject and how they will use it (and, when it matters, what from internal notes must not reach them).",
+      "check": "Does it show the reader's knowledge or situation well enough to choose words and content, or only a label (\"customers\", \"users\")? Quote the description.",
+      "bad": "\"The company's customers.\"",
+      "good": "\"A busy owner of a small garage who knows no IT terms and reads the message on a phone between cars; leave our technical notes out.\""
+    },
+    {
+      "id": "CRISPE-E-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "own",
+      "role": "",
+      "condition": "The `E — Experiment` field in CRISPE asks for a specific number of answer variants and says how they differ (angle, structure or assumption). It is not a place for input examples.",
+      "check": "Does the field give a number of variants and a way they differ, rather than input examples or \"give me a few options\"? Quote it. (An empty optional field is n/a.)",
+      "bad": "\"Give a few examples.\" Or pasting your own input example instead of asking for variants.",
+      "good": "\"Prepare 3 clearly different openings: (1) built on the deadline, (2) built on the benefit to the customer, (3) a one-sentence question.\""
+    },
+    {
+      "id": "RACE-E-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "own",
+      "role": "",
+      "condition": "The `E — Execute` field in RACE ties task and context into a concrete command: which input to work on and what shape the result takes. It does not merely repeat field `A`.",
+      "check": "Does it say which data to work on now and how to return the result, adding something beyond field A? Quote it. (An empty optional field is n/a.)",
+      "bad": "\"Do the task.\" Or the sentence from field A repeated with no input and no output shape.",
+      "good": "\"Review the service price list pasted below (`{PRICE_LIST}`) and return a 3-column table: service | unclear wording | plainer version up to 12 words.\""
+    },
+    {
+      "id": "RODES-S-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "own",
+      "role": "",
+      "condition": "The `S — Sense Check` field in RODES says what the model verifies before starting and what it does when the brief has gaps. It is not a final quality check.",
+      "check": "Is it about checking the brief BEFORE the work, and does it say what to do when something is missing? Quote it. (An empty optional field is n/a.)",
+      "bad": "\"Check at the end that the text is good.\" Or \"All clear?\" with no instruction for gaps.",
+      "good": "\"Before writing, list the goal, audience and limits of the offer in 3 points; if a service has no price or duration, stop and ask instead of guessing.\""
+    },
+    {
+      "id": "CREATE-A-1",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "own",
+      "role": "",
+      "condition": "The `A — Adjustments` field in CREATE adds concrete narrowing, style corrections or execution limits not already stated in `R` or `T`.",
+      "check": "Does the field give concrete corrections or limits without repeating the bare task from R? Quote them.",
+      "bad": "\"Make the text fit the task well.\"",
+      "good": "\"Keep one car comparison for the whole text; leave out the names of diagnostic tools.\""
+    },
+    {
+      "id": "CREATE-E2-1",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "own",
+      "role": "",
+      "condition": "The second `E — Extras` field in CREATE adds an edge condition, a closing element or a rule of behaviour (what to do when unsure), without repeating the first `E` (Examples).",
+      "check": "Is it a separate additional instruction rather than another example or an empty urge? Quote it.",
+      "bad": "Another input example (that belongs in the first E), or \"Try very hard\".",
+      "good": "\"End with one check question for the garage owner that fills in missing data before publishing.\""
+    },
+    {
+      "id": "WHOLE-2",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "global",
+      "role": "",
+      "condition": "The instruction fields (role, goal, context, steps, rules, format) do not contradict each other: the goal does not require what the rules forbid, and the format sets no other limit or structure than the goal and rules. (Examples against rules are judged by EXAMPLE-2.)",
+      "check": "Compare all instruction fields, leaving out examples. Do any two requirements, prohibitions, limits or scopes exclude each other? Quote both and fail.",
+      "bad": "Goal: \"Propose concrete service prices from market averages.\" Rules: \"Give no amounts or price ranges.\"",
+      "good": "Goal: \"Propose a price-list structure without amounts (package names and scope only).\" Rules: \"No amounts or ranges; the owner adds prices.\""
+    },
+    {
+      "id": "WHOLE-3",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "global",
+      "role": "",
+      "condition": "Deliverables and the split of work are consistent: everything the goal promises has a place in the format (if the framework has one), and responsibilities do not contradict each other. (Conflicting paths are caught by WHOLE-1.)",
+      "check": "(a) Is every artefact promised in the goal described in the format field? (b) Is the split of roles kept (who writes, who only gathers) without mixing second and third person? Quote both places and fail if not.",
+      "bad": "Goal: \"Prepare an HTML report and a separate `checklist.md`.\" The template lists only `report.html` and never says what goes in the checklist.",
+      "good": "The goal names `report.html` and `checklist.md`, and the template gives sections and purpose for both."
+    },
+    {
+      "id": "WHOLE-4",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "global",
+      "role": "",
+      "condition": "The prompt does not repeat whole blocks of instructions across fields, and does not use a heavy framework (ROCKET, RISEN) where a short task leaves most fields empty.",
+      "check": "Are whole paragraphs repeated in several fields, or is a trivial task spread over a heavy framework with mostly empty fields? Name the duplication or a simpler framework and fail.",
+      "bad": "The same 6 prohibitions pasted word for word into role, context and rules, or ROCKET with a one-sentence goal and five empty fields.",
+      "good": "Each rule written once, in the right field; a short task uses RTF or CARE."
+    },
+    {
+      "id": "HANDOFF-1",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "global",
+      "role": "",
+      "condition": "A stranger who knows only this prompt and the files it names can start without asking: no key data source, abbreviation, identifier or fact that changes the result is missing. (Noise is judged by CONTEXT-1.)",
+      "check": "Imagine you are a new executor who sees only this prompt. Is an input, data source, identifier or definition missing, so that you would have to guess something that changes the result? Name it, list where you looked and fail. (A deliberate slot for input, such as \"the text pasted below\" or `{TEXT}`, is not a gap.)",
+      "bad": "\"Compare our new price list with last quarter's results and apply rule K-7.\" (No list, no source of results, K-7 undefined.)",
+      "good": "\"Compare the price list pasted below (`{PRICE_LIST}`) with the sales table (`raw/sales-q4.csv`). A 'basic service' is any item under $100.\""
+    },
+    {
+      "id": "HANDOFF-2",
+      "kind": "judge",
+      "blocking": true,
+      "scope": "global",
+      "role": "",
+      "condition": "In operational or agent prompts (tools, real files, accounts, databases, multi-step sessions) the limits of autonomy are clear: what may be done alone (read or write), when to stop for a person's approval, and what to do when data is missing or a tool fails. (A simple one-off text prompt is n/a.)",
+      "check": "First decide: does the prompt send an agent to work on real accounts, files or systems, or over a long session? If not, n/a. If so, it needs (1) limits on changes or a stop for approval and (2) what to do on missing data or a tool error. Either one missing fails.",
+      "bad": "An ad-account audit with API tools: \"Look at the campaigns and prepare a fix plan\", with no ban on changes, no stopping point and no rule for missing data.",
+      "good": "\"You work read-only and change nothing on the account. When data from the last 30 days is missing, write `MISSING` and why. Stop for the owner's approval before sending the report to the client.\""
+    },
+    {
+      "id": "HANDOFF-3",
+      "kind": "judge",
+      "blocking": false,
+      "scope": "global",
+      "role": "",
+      "condition": "In a long prompt (over about 1500 words, or with a large pasted data block) the main goals, prohibitions and final question are not buried in the background; they sit at the start or the end with a clear transition.",
+      "check": "Only for long prompts (shorter ones are n/a). Is the key goal, finish criterion or critical prohibition buried inside a long block of background? Quote it and fail.",
+      "bad": "A key safety prohibition as one sentence in the 18th paragraph of background, with no prohibitions section and no reminder at the task.",
+      "good": "Critical goals and prohibitions in their own sections at the start or end, with a clear transition after the input data."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "key": "rocket",
+  "name": "ROCKET",
+  "when_to_use": "Fuller briefs for AI, especially for operational work and handing a task to another session. Worth filling in an example and a completion criterion, but not every task needs six long answers.",
+  "variant": "Role, Objective, Context, Key Information, Examples, Template for Output. Adapted: O includes the “done when” criterion, K covers facts and rules, T covers format and tone.",
+  "source_url": "https://www.linkedin.com/posts/utsavverma_prompt-engineering-simplified-the-rocket-activity-7364292647013789697-FRzp",
+  "fields": [
+    {
+      "id": "rocket-r",
+      "token": "R",
+      "label": "Role",
+      "help": "What work does the model do, and in what role?",
+      "example": "You analyze campaign data as a marketing analyst.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Gives the executor a decision perspective, priorities for what to look at and knowledge of this kind of job before they touch the data.",
+        "not_here": "A specific client's data and case background (they belong in `C — Context`), or the tool list and subagent rules (they belong in `C — Context` or `K — Key information and rules`).",
+        "when_empty": "In a simple technical job where all decision rules are stated directly in `K — Key information and rules`, or when the task fits RTF/CARE better.",
+        "bad": "You are an analyst at an agency. You work for Mike's Auto. You have a Haiku subagent to help you.",
+        "good": "Shop customers describe a noise, not a fault, so you first pin down when the symptom occurs and test every failure theory against two alternatives."
+      }
+    },
+    {
+      "id": "rocket-o",
+      "token": "O",
+      "label": "Objective",
+      "help": "What should be produced, and how will we know it's done?",
+      "example": "Find three problems; done when each has data evidence and a proposed action.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Says exactly what should be produced, for whom, and how a stranger would check that the work is done.",
+        "not_here": "A long client history (`C — Context`), lists of prohibitions and patterns (`K — Key information and rules`) or a detailed column layout (`T — Output template and tone`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Audit the shop's price list. Done when the report is great and useful.",
+        "good": "Prepare an internal price list audit for the shop owner. Done when each of the 15 services is compared with labor time from `raw/jobs.csv` and shows a margin or `MISSING`."
+      }
+    },
+    {
+      "id": "rocket-c",
+      "token": "C",
+      "label": "Context",
+      "help": "What background is essential?",
+      "example": "The report is for the business owner; the campaign aims to get inquiries.",
+      "required": false,
+      "roles": [
+        "context"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Gives an outside executor the essential case background, sources and tools without which they would have to guess.",
+        "not_here": "Lists of hard prohibitions and calculation formulas (`K — Key information and rules`) or final PDF/table formatting (`T — Output template and tone`).",
+        "when_empty": "Only when the whole task is self-contained and works on a single pasted fragment with no outside background (then consider RTF).",
+        "bad": "The shop is years old, the boss loves rallying, the trade moves fast. See the files.",
+        "good": "The shop services delivery vans; inspection margins fell in Q4. Sources: `raw/jobs-Q4.csv` (time and parts) and `price-list-2026.md`."
+      }
+    },
+    {
+      "id": "rocket-k",
+      "token": "K",
+      "label": "Key information and rules",
+      "help": "Which facts should it work from, and what must it not do?",
+      "example": "Use only the pasted table; name the gaps and don't fill them with guesses.",
+      "required": false,
+      "roles": [
+        "rules"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Gives the hard facts, formulas, limits of autonomy and prohibitions the executor must not break.",
+        "not_here": "Examples of a finished result (`E — Examples`) or a general description of the mission (`C — Context`).",
+        "when_empty": "In a simple creative task with no source data, thresholds or safety prohibitions.",
+        "bad": "Work carefully, make no mistakes and be very attentive! CRITICAL: YOU MUST try hard.",
+        "good": "Labor rate: $220/hour before tax. Work read-only: don't edit `price-list-2026.md`. If a service has < 5 jobs, mark it `low data` and don't change its price."
+      }
+    },
+    {
+      "id": "rocket-e",
+      "token": "E",
+      "label": "Examples",
+      "help": "What pattern of a good result should be shown?",
+      "example": "Problem → table evidence → recommended action.",
+      "required": false,
+      "roles": [
+        "examples"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Shows a concrete pattern of a good (and optionally bad) result and how to handle edge cases.",
+        "not_here": "Real client data as a sample in public or shared templates (use a neutral domain), or general prohibitions unrelated to the example (`K — Key information and rules`).",
+        "when_empty": "When the task is simple for a reasoning model and no unusual pattern needs reinforcing.",
+        "bad": "The example should be concrete and show a well-calculated margin.",
+        "good": "Bad: “The oil change is too cheap.” Good: “Oil change (38 jobs): price $180, average time 0.9 h × $220 = $198 cost → $18 loss per service (`raw/jobs-Q4.csv`).”"
+      }
+    },
+    {
+      "id": "rocket-t",
+      "token": "T",
+      "label": "Output template and tone",
+      "help": "What should the response look like?",
+      "example": "Three table rows, plain language, conclusion first.",
+      "required": false,
+      "roles": [
+        "format",
+        "tone"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Dictates the exact list of output files/sections, their layout and how to write for the recipient.",
+        "not_here": "New tasks that aren't in the objective (`O — Objective`) or hard tool prohibitions (`K — Key information and rules`).",
+        "when_empty": "When the form of a one-off answer is obvious from the example in `E — Examples`.",
+        "bad": "Send a nice, professional-sounding report.",
+        "good": "Save `results/price-audit.md`: 1) 3-sentence verdict on top, 2) 5-column table (service | jobs | cost | price | margin), 3) list of gaps. Write plainly, informally, no accounting jargon."
+      }
+    }
+  ]
+}

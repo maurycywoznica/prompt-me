@@ -1,0 +1,138 @@
+{
+  "key": "create",
+  "name": "CREATE",
+  "when_to_use": "Content briefs with examples, refined requirements and a set format. The two Es are separate fields: Examples and Extras. In this variant A = Adjustments; don't mix it with another expansion of the same name.",
+  "variant": "Character, Request, Examples, Adjustments, Type of Output, Extras.",
+  "source_url": "https://davebirss.com/courses/ai-unlocked-find-the-opportunities-for-ai-in-your-role/lessons/how-to-write-a-good-prompt",
+  "fields": [
+    {
+      "id": "create-c",
+      "token": "C",
+      "label": "Character",
+      "help": "What role and perspective should the model take?",
+      "example": "You edit simple educational materials for business owners.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Gives the model the perspective and editorial yardstick it writes from.",
+        "not_here": "The specific task (`R — Request`), examples (`E — Examples`) or format (`T — Type of output`).",
+        "when_empty": "When the perspective follows directly from the examples and adjustments.",
+        "bad": "You're an education and writing expert.",
+        "good": "You explain car mechanics to non-technical drivers: each part through the symptom felt while driving, not through how the engine is built."
+      }
+    },
+    {
+      "id": "create-r",
+      "token": "R",
+      "label": "Request",
+      "help": "What exactly should it prepare?",
+      "example": "Briefly explain how an AI model differs from an agent.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Specifies the text or material the model should prepare.",
+        "not_here": "Reference material (`E — Examples`), minor corrections (`A — Adjustments`) or format (`T — Type of output`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Write something on changing brake fluid.",
+        "good": "Briefly explain why brake fluid is replaced every 2 years, even at low mileage. Done when it gives the technical cause (water in the fluid), a warning sign and the service time (30 min)."
+      }
+    },
+    {
+      "id": "create-examples",
+      "token": "E",
+      "label": "Examples",
+      "help": "What sample should the model follow?",
+      "example": "Model: a brain. Agent: a brain with tools, memory and a schedule.",
+      "required": false,
+      "roles": [
+        "examples"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Supplies reference material showing the desired style, level of detail and pattern.",
+        "not_here": "Extra instructions and edge conditions (those belong in the second field, `E — Extra instructions`).",
+        "when_empty": "When the task is simple and you don't have a sample text yet.",
+        "bad": "It should be easy to read, for an ordinary driver.",
+        "good": "Sample on another topic: “Engine oil ages even when the car sits: after a year it loses viscosity, so winter starts wear the engine faster. A change takes 25 minutes.”"
+      }
+    },
+    {
+      "id": "create-a",
+      "token": "A",
+      "label": "Adjustments",
+      "help": "How should the execution be adjusted?",
+      "example": "Stick to one comparison and don't use technical vocabulary.",
+      "required": false,
+      "roles": [
+        "rules"
+      ],
+      "extra_rule_ids": [
+        "CREATE-A-1"
+      ],
+      "exclude_rule_ids": [
+        "RULES-3"
+      ],
+      "guidance": {
+        "purpose": "Narrows how the task is done and adds course corrections or constraints (Adjustments).",
+        "not_here": "The format itself (`T — Type of output`) or the main examples (`E — Examples`).",
+        "when_empty": "When the first take on the task and examples needs no further corrections.",
+        "bad": "Make it good and lively.",
+        "good": "Stick to one comparison (e.g. water in hot oil in a pan); don't say “hygroscopic” or “boiling point”; write “absorbs moisture” and “stops working well when braking downhill” instead."
+      }
+    },
+    {
+      "id": "create-t",
+      "token": "T",
+      "label": "Type of output",
+      "help": "In what form should the result be delivered?",
+      "example": "2 short paragraphs.",
+      "required": false,
+      "roles": [
+        "format"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the kind and size of the resulting document (Type of Output).",
+        "not_here": "Language rules (`A — Adjustments`) or supplementary instructions (`E — Extra instructions`).",
+        "when_empty": "When the form is clearly shown in `E — Examples`.",
+        "bad": "A short text.",
+        "good": "Two 2–3-sentence paragraphs (≤90 words total) and a headline of ≤8 words."
+      }
+    },
+    {
+      "id": "create-extras",
+      "token": "E",
+      "label": "Extra instructions",
+      "help": "What else matters?",
+      "example": "End with one example of how a small business could use it.",
+      "required": false,
+      "roles": [
+        "rules"
+      ],
+      "extra_rule_ids": [
+        "CREATE-E2-1"
+      ],
+      "exclude_rule_ids": [
+        "RULES-1",
+        "RULES-2"
+      ],
+      "guidance": {
+        "purpose": "Adds a special extension, edge condition or final step (Extras), separate from examples (`E — Examples`).",
+        "not_here": "Sample material (that belongs in the first field, `E — Examples`) or the main goal (`R — Request`).",
+        "when_empty": "Whenever the 5 previous fields already cover the task.",
+        "bad": "Try your very best, this really matters to me!",
+        "good": "Under the text, add one question the mechanic can ask when taking the keys, to naturally suggest a fluid test."
+      }
+    }
+  ]
+}

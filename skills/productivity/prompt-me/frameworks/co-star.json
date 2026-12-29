@@ -1,0 +1,129 @@
+{
+  "key": "co-star",
+  "name": "CO-STAR",
+  "when_to_use": "Content and communication that must be tailored to the audience. Style and tone are separate fields.",
+  "variant": "Context, Objective, Style, Tone, Audience, Response.",
+  "source_url": "https://www.tech.gov.sg/technews/mastering-the-art-of-prompt-engineering-with-empower",
+  "fields": [
+    {
+      "id": "co-star-c",
+      "token": "C",
+      "label": "Context",
+      "help": "What should the model know about the situation?",
+      "example": "The client hasn't sent the photos needed to start the work.",
+      "required": false,
+      "roles": [
+        "context"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Describes the specific starting situation in which the message or text is written.",
+        "not_here": "A description of the recipient (`A — Audience`), style (`S — Style`), tone (`T — Tone`) or format (`R — Response format`).",
+        "when_empty": "When the request is universal and doesn't depend on any particular situation.",
+        "bad": "Our cool company values quality communication in the AI era.",
+        "good": "The customer got their car back 3 days ago after a timing belt job but hasn't paid invoice #2026-412; its 7-day term ends tomorrow."
+      }
+    },
+    {
+      "id": "co-star-o",
+      "token": "O",
+      "label": "Objective",
+      "help": "What exactly should be produced?",
+      "example": "Write a short reminder asking for a specific date for sending the photos.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Specifies which message is to be written and what result it should bring about.",
+        "not_here": "Length and paragraph details (`R — Response format`) or a description of tone (`T — Tone`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Write the client a good invoice message.",
+        "good": "Write a due-date reminder for invoice #2026-412. Done when it gives the invoice number and tomorrow's date and asks the customer to confirm payment."
+      }
+    },
+    {
+      "id": "co-star-s",
+      "token": "S",
+      "label": "Style",
+      "help": "What style should it be written in?",
+      "example": "Plain, with no officialese.",
+      "required": false,
+      "roles": [
+        "style"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets how the text is written (syntax, vocabulary, editorial genre), as distinct from emotional tone.",
+        "not_here": "Emotional register and relationship (`T — Tone`) or number of paragraphs/characters (`R — Response format`).",
+        "when_empty": "When the model's neutral default style is fully sufficient.",
+        "bad": "“Professional and polite style.” *(“polite” is tone!)*",
+        "good": "Plain everyday language, short active-voice sentences, no officialese like “we hereby inform you”."
+      }
+    },
+    {
+      "id": "co-star-t",
+      "token": "T",
+      "label": "Tone",
+      "help": "What tone should the message carry?",
+      "example": "Polite and firm.",
+      "required": false,
+      "roles": [
+        "tone"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the emotional register so the recipient takes the message the right way.",
+        "not_here": "Vocabulary or editorial genre (`S — Style`) or a profile of the reader (`A — Audience`).",
+        "when_empty": "When a program rather than a person processes the result, or in purely technical fact extraction.",
+        "bad": "Professional tone.",
+        "good": "Polite and factual, as with a regular customer: no pushing, no late-interest threats, no apologizing for the reminder."
+      }
+    },
+    {
+      "id": "co-star-a",
+      "token": "A",
+      "label": "Audience",
+      "help": "Who are we writing to?",
+      "example": "A busy business owner we work with directly.",
+      "required": false,
+      "roles": [
+        "audience"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Says who reads the result, what they already know and in what conditions they read it, so the content fits.",
+        "not_here": "Emotional register (`T — Tone`) or the history of events (`C — Context`).",
+        "when_empty": "When the reader is the author (an internal note) or a machine parser.",
+        "bad": "Clients.",
+        "good": "Owner of a small transport company (3 vans) who reads texts while driving: needs the amount and due date in the first sentence, with no internal job numbers."
+      }
+    },
+    {
+      "id": "co-star-r",
+      "token": "R",
+      "label": "Response format",
+      "help": "What layout and length?",
+      "example": "One message, up to three short sentences.",
+      "required": false,
+      "roles": [
+        "format"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the exact format, layout and length of the finished response.",
+        "not_here": "Language style (`S — Style`) or emotional tone (`T — Tone`).",
+        "when_empty": "When the form is clear from `O — Objective` (e.g. “one text message of up to 160 characters”).",
+        "bad": "A short, readable response.",
+        "good": "One text message, at most 3 sentences and 300 characters, ending with the shop's phone number."
+      }
+    }
+  ]
+}

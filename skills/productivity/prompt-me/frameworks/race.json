@@ -1,0 +1,89 @@
+{
+  "key": "race",
+  "name": "RACE",
+  "when_to_use": "A short task brief with a role, context and a clear command to carry out. In this variant E = Execute, not Expectation. E is the wording of a command inside the prompt; it doesn't run any AI by itself.",
+  "variant": "Role, Action, Context, Execute.",
+  "source_url": "https://trustinsights.ai/blog/2024/05/in-ear-insights-how-to-apply-agile-prompt-engineering",
+  "fields": [
+    {
+      "id": "race-r",
+      "token": "R",
+      "label": "Role",
+      "help": "Who does the task?",
+      "example": "You analyze short offer blurbs as an editor.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Defines who does the task and what knowledge they use, like the imports at the top of a script.",
+        "not_here": "Variable data for a particular run (`C — Context`) or the command itself (`A — Action`, `E — Execute`).",
+        "when_empty": "In a trivial text transformation where perspective doesn't change the result.",
+        "bad": "You are an offer editor.",
+        "good": "You edit service descriptions for clear pricing and scope: you flag every word that could cause a dispute with the customer at car pickup."
+      }
+    },
+    {
+      "id": "race-a",
+      "token": "A",
+      "label": "Action",
+      "help": "What action should be performed?",
+      "example": "Point out unclear wording and suggest plainer versions.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "States the general action and the result the prompt should deliver.",
+        "not_here": "Specific data or variables for the current run (`C — Context`) or the final trigger to run on data (`E — Execute`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Fix our offer text.",
+        "good": "Point out all unclear wording in the inspection package description and suggest a plainer version of each; done when every fix keeps the original scope of work and price."
+      }
+    },
+    {
+      "id": "race-c",
+      "token": "C",
+      "label": "Context",
+      "help": "What background and constraints should be considered?",
+      "example": "A business owner reads it; don't change service scope or price.",
+      "required": false,
+      "roles": [
+        "context"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Collects background, audience, constraints and templates for input variables that change between runs.",
+        "not_here": "The launch trigger and the final table/format (`E — Execute`).",
+        "when_empty": "Only when all the input sits directly in `A — Action` or `E — Execute` and the prompt needs no background or constraints.",
+        "bad": "We operate in the automotive market and care about a good offer.",
+        "good": "Audience: a car owner with no technical knowledge. Don't change the price or the parts list. Input variable `{PACKAGE_DESCRIPTION}`: the text pasted below the command."
+      }
+    },
+    {
+      "id": "race-e",
+      "token": "E",
+      "label": "Execute",
+      "help": "What should the model do now?",
+      "example": "Analyze the pasted text and return a table: current sentence / issue / proposed version.",
+      "required": false,
+      "roles": [],
+      "extra_rule_ids": [
+        "RACE-E-1"
+      ],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Corresponds to the `main()` block in code: runs the task on a specific input and sets the exact shape of the output.",
+        "not_here": "New background facts (`C — Context`) or any suggestion that filling this in runs the AI by itself.",
+        "when_empty": "When the task in `A — Action` already includes a specific input and format (but then RACE's main advantage is lost, so use RTF instead).",
+        "bad": "Carry out the task above.",
+        "good": "Analyze the pasted text `{PACKAGE_DESCRIPTION}` and return a 3-column table: current sentence | what's unclear | proposed version (max 15 words). If all is clear, write “no issues”."
+      }
+    }
+  ]
+}

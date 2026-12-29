@@ -1,0 +1,109 @@
+{
+  "key": "craft",
+  "name": "CRAFT",
+  "when_to_use": "Messages, notices and documents where format and tone need to be set separately. In this variant T = Tone.",
+  "variant": "Context, Role, Action, Format, Tone.",
+  "source_url": "https://umaryland.edu/media/umb/cits/o365/Prompting-with-CRAFT.pdf",
+  "fields": [
+    {
+      "id": "craft-c",
+      "token": "C",
+      "label": "Context",
+      "help": "What is the situation and who is the audience?",
+      "example": "We changed the meeting time; we're telling those signed up.",
+      "required": false,
+      "roles": [
+        "context"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the organizational scene: the type and size of the organization, the problem, the recipient, and time or resource limits.",
+        "not_here": "The role's perspective (`R — Role`), document format (`F — Output format`) or tone (`T — Tone`).",
+        "when_empty": "Only in a message with no organizational context or constraints.",
+        "bad": "We run a repair shop and our hours sometimes change.",
+        "good": "A 4-bay shop with 18 customers booked for Friday, Dec 27. A power outage means we open at 10 a.m. instead of 8; we must move 4 morning appointments without canceling any jobs."
+      }
+    },
+    {
+      "id": "craft-r",
+      "token": "R",
+      "label": "Role",
+      "help": "What perspective is useful?",
+      "example": "You write as the organizer in charge of clear communication.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Picks a role perspective that the message's recipient will find credible.",
+        "not_here": "A description of the outage or problem (`C — Context`) or the message content (`A — Action`).",
+        "when_empty": "When the sender's perspective is clear from `C — Context` and `T — Tone`.",
+        "bad": "You are a manager.",
+        "good": "You write as the service manager who owns the change: first offer specific free slots the same day, only then apologize for the inconvenience."
+      }
+    },
+    {
+      "id": "craft-a",
+      "token": "A",
+      "label": "Action",
+      "help": "What should be produced?",
+      "example": "Write a message about the change using the given dates and times.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Names, with a concrete verb, the document to create and the content it must include.",
+        "not_here": "Length or paragraph count (`F — Output format`) or emotional register (`T — Tone`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Write customers something about rescheduling.",
+        "good": "Write a message moving a Dec 27 morning appointment to the afternoon (1 p.m. or 3 p.m.). Done when it includes the reason (power outage), two specific times to choose from and a phone number for quick confirmation."
+      }
+    },
+    {
+      "id": "craft-f",
+      "token": "F",
+      "label": "Output format",
+      "help": "What layout and length?",
+      "example": "Subject line and two short paragraphs.",
+      "required": false,
+      "roles": [
+        "format"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Gives a ready-to-use structure, including length and sections.",
+        "not_here": "Emotional register (`T — Tone`) or new facts (`C — Context`).",
+        "when_empty": "When the one-off form is obvious from `A — Action`.",
+        "bad": "As an email.",
+        "good": "Email: subject (max 55 characters) + 2 short paragraphs (max 100 words total) + 2 bulleted time options + signature with phone number."
+      }
+    },
+    {
+      "id": "craft-t",
+      "token": "T",
+      "label": "Tone",
+      "help": "How should it sound?",
+      "example": "Polite, direct and without excessive apologies.",
+      "required": false,
+      "roles": [
+        "tone"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Matches the tone to the specific recipient and their situation.",
+        "not_here": "Section layout (`F — Output format`) or event background (`C — Context`).",
+        "when_empty": "When the result isn't communication with people.",
+        "bad": "Nice, professional tone.",
+        "good": "Direct and respectful of the driver's time; one short apology, without explaining the technical details of the outage."
+      }
+    }
+  ]
+}

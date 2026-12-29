@@ -1,0 +1,69 @@
+{
+  "key": "rtf",
+  "name": "RTF",
+  "when_to_use": "Quick, simple tasks without a detailed brief. For large amounts of data, hard rules and patterns, another framework will be more convenient.",
+  "variant": "Role, Task, Format; this is the variant The Prompt Warrior describes.",
+  "source_url": "https://www.thepromptwarrior.com/p/5-prompt-frameworks-level-prompts",
+  "fields": [
+    {
+      "id": "rtf-r",
+      "token": "R",
+      "label": "Role",
+      "help": "What role is useful for the task?",
+      "example": "You are a business-writing editor.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Narrows the perspective and judging criteria in a short task.",
+        "not_here": "The task command itself (`T — Task`) or output format (`F — Format`).",
+        "when_empty": "In a simple mechanical task (e.g. pulling dates from text) where perspective changes nothing.",
+        "bad": "You are an editor.",
+        "good": "You edit text without dropping a single agreement, date or amount, cutting only the filler."
+      }
+    },
+    {
+      "id": "rtf-t",
+      "token": "T",
+      "label": "Task",
+      "help": "What needs to be done?",
+      "example": "Shorten the pasted text, keeping all agreed points.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Says clearly what to do with the given input and when the result is complete.",
+        "not_here": "Long rules and multi-stage procedures (switch to CARE, RISEN or ROCKET) or a column layout (`F — Format`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Shorten this so it's better.",
+        "good": "Shorten the pasted repair service description (`{TEXT}`), keeping all 3 original prices and the duration, and cutting repetition."
+      }
+    },
+    {
+      "id": "rtf-f",
+      "token": "F",
+      "label": "Format",
+      "help": "How should the result be delivered?",
+      "example": "One paragraph, at most 100 words.",
+      "required": false,
+      "roles": [
+        "format"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the shape and size of the answer so it can be pasted as is.",
+        "not_here": "New substantive instructions that aren't in `T — Task`.",
+        "when_empty": "When the task is a question about a single number or a short sentence.",
+        "bad": "In a good form.",
+        "good": "One paragraph, 80 words max, ending with 3 bullet points listing prices."
+      }
+    }
+  ]
+}

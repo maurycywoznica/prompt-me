@@ -1,0 +1,89 @@
+{
+  "key": "care",
+  "name": "CARE",
+  "when_to_use": "Work governed by rules and examples, such as text editing, interface messages and repeated formats. Don't mix this variant with other expansions of CARE. Examples can show both a good result and an unwanted one.",
+  "variant": "Context, Ask, Rules, Examples.",
+  "source_url": "https://www.nngroup.com/articles/careful-prompts",
+  "fields": [
+    {
+      "id": "care-c",
+      "token": "C",
+      "label": "Context",
+      "help": "What situation is the text being written for?",
+      "example": "A form user uploaded a file in an unsupported format.",
+      "required": false,
+      "roles": [
+        "context"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Describes the situation, product, audience and moment of use the result is created for.",
+        "not_here": "Lists of prohibitions and limits (`R — Rules`), good/bad patterns (`E — Examples`) or the request itself (`A — Ask`).",
+        "when_empty": "Only in abstract tasks with no specific product or user.",
+        "bad": "We're making a modern repair shop app and want great UX.",
+        "good": "A driver booking a tire change through a form on their phone has just entered a past date (yesterday)."
+      }
+    },
+    {
+      "id": "care-a",
+      "token": "A",
+      "label": "Ask",
+      "help": "What should the model do?",
+      "example": "Suggest three short error messages.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "States a specific request for action; in the NN/g variant it can also set the number of variants, the format and an optional role.",
+        "not_here": "Detailed rules and prohibitions (`R — Rules`) or ready-made good/bad examples (`E — Examples`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Think up some nice error messages.",
+        "good": "Suggest 3 error messages for the date field in a booking form, as a 2-column table: message | what it suggests to the user."
+      }
+    },
+    {
+      "id": "care-r",
+      "token": "R",
+      "label": "Rules",
+      "help": "What conditions must the result meet?",
+      "example": "At most two sentences; say which format to choose; don't blame the user.",
+      "required": false,
+      "roles": [
+        "rules"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the hard constraints, style guidelines and limits every result must meet.",
+        "not_here": "Sample model sentences (`E — Examples`) or a description of the user's situation (`C — Context`).",
+        "when_empty": "When the task has no limits on length or tone and no prohibitions (then RTF is a better choice).",
+        "bad": "Messages should be friendly and well written.",
+        "good": "Max 100 characters and 2 sentences; point to the first free slot or suggest picking a future date; don't use the word “error” or blame the user."
+      }
+    },
+    {
+      "id": "care-e",
+      "token": "E",
+      "label": "Examples",
+      "help": "What is a good or bad pattern?",
+      "example": "Good: “Choose a JPG or PNG file and try again.” Bad: “Invalid data.”",
+      "required": false,
+      "roles": [
+        "examples"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Shows concrete patterns of good and/or unwanted results, or existing text to improve.",
+        "not_here": "New rules that contradict `R — Rules`, or product background (`C — Context`).",
+        "when_empty": "In a simple task where the rules in `R — Rules` are enough zero-shot.",
+        "bad": "A good example is one that helps the user fix the date.",
+        "good": "Good: “Pick a date from tomorrow onward; all bays are booked today.” Bad: “Invalid date! Fix the error.”"
+      }
+    }
+  ]
+}

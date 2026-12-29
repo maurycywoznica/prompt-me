@@ -1,0 +1,110 @@
+{
+  "key": "rodes",
+  "name": "RODES",
+  "when_to_use": "Pattern-based tasks where you want to check that the model understood the brief. Sense Check is about understanding the objective and guidelines before the work, not grading the final result.",
+  "variant": "Role, Objective, Details, Examples, Sense Check.",
+  "source_url": "https://www.thepromptwarrior.com/p/5-prompt-frameworks-level-prompts",
+  "fields": [
+    {
+      "id": "rodes-r",
+      "token": "R",
+      "label": "Role",
+      "help": "What role should the model take?",
+      "example": "You edit brief service blurbs.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the perspective and decision criterion the model uses to adapt the patterns.",
+        "not_here": "Lists of details and prohibitions (`D — Details and constraints`) or examples (`E — Examples`).",
+        "when_empty": "When the examples in `E — Examples` and the constraints in `D — Details and constraints` already guide the model unambiguously.",
+        "bad": "You're a copywriter.",
+        "good": "You edit repair-shop service descriptions so readers decide to call: you borrow the structure of the samples but drop every phrase the provided service spec doesn't confirm."
+      }
+    },
+    {
+      "id": "rodes-o",
+      "token": "O",
+      "label": "Objective",
+      "help": "What do you want to achieve?",
+      "example": "Write a description of a new service that matches how we've written so far.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Defines the specific result to be produced based on the examples.",
+        "not_here": "A set of prohibitions and constraints (`D — Details and constraints`) or patterns (`E — Examples`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Describe our new service.",
+        "good": "Describe the “3D wheel alignment” service for the shop's website. Done when it gives the duration (45 min), when to book it (3 symptoms from section D) and invites a call."
+      }
+    },
+    {
+      "id": "rodes-d",
+      "token": "D",
+      "label": "Details and constraints",
+      "help": "What data and rules are needed?",
+      "example": "Use only the scope list provided; don't add any guarantee of results.",
+      "required": false,
+      "roles": [
+        "context",
+        "rules"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Combines background, input facts and hard constraints the result must not exceed.",
+        "not_here": "Sample model texts (`E — Examples`) or a question about understanding the brief (`S — Sense check`).",
+        "when_empty": "Only when the task needs neither background nor constraints (then consider RTF).",
+        "bad": "Write professionally, with no errors.",
+        "good": "Facts: 45 min; symptoms (steering pulls to one side, uneven tire wear, after tie rod end replacement); no price given (quoted by car model). Don't add a results guarantee or made-up prices; max 120 words."
+      }
+    },
+    {
+      "id": "rodes-e",
+      "token": "E",
+      "label": "Examples",
+      "help": "What should be taken from the samples?",
+      "example": "I'll show two descriptions: copy layout and length, not their promises.",
+      "required": false,
+      "roles": [
+        "examples"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "The heart of RODES: gives 1–3 samples of the target result and says what to take from them (e.g. layout and length, not the topic).",
+        "not_here": "Prohibitions unrelated to the sample (`D — Details and constraints`) or the understanding check (`S — Sense check`).",
+        "when_empty": "If you have no examples, don't pick RODES; use RISEN, CRAFT or RTF.",
+        "bad": "Write it like our existing descriptions on the website.",
+        "good": "Take the layout and length of the sample below (the topic differs): “Brake fluid change (30 min). Worth it if the pedal feels soft, the last change was 2 years ago or you're preparing for a mountain trip. Call for a quote for your model.”"
+      }
+    },
+    {
+      "id": "rodes-s",
+      "token": "S",
+      "label": "Sense check",
+      "help": "How do we check the brief is clear before the work starts?",
+      "example": "Before starting, confirm the objective and guidelines are clear; if not, list what's missing.",
+      "required": false,
+      "roles": [],
+      "extra_rule_ids": [
+        "RODES-S-1"
+      ],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Verifies that the model has understood the objective and constraints before it writes the result, and tells it to ask about gaps.",
+        "not_here": "A quality review of the finished text or new facts about the service (`D — Details and constraints`).",
+        "when_empty": "In a one-off batch call with no dialogue (the model can't ask, so use CARE or CREATE instead).",
+        "bad": "Then check the description is good.",
+        "good": "Before writing, confirm the objective and section D's bans in 2 sentences; if a fact needed to describe the service is missing, stop and list questions instead of guessing."
+      }
+    }
+  ]
+}

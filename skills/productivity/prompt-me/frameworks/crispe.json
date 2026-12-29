@@ -1,0 +1,110 @@
+{
+  "key": "crispe",
+  "name": "CRISPE",
+  "when_to_use": "Tasks where the model's perspective, context, style and several answer variants matter. In this variant CRISPE has five fields because CR is a single element. E stands for Experiment (a request for response variants), not Examples (sample inputs).",
+  "variant": "Capacity and Role, Insight, Statement, Personality, Experiment.",
+  "source_url": "https://github.com/mattnigh/ChatGPT-Free-Prompt-List/blob/483f3d16b3d69e575226f6332af6c544f1de86fe/README.md",
+  "fields": [
+    {
+      "id": "crispe-cr",
+      "token": "CR",
+      "label": "Capacity and role",
+      "help": "What role or roles should the model take?",
+      "example": "You think as both editor and communication designer.",
+      "required": false,
+      "roles": [
+        "role"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Merges expertise and role into one decision-making perspective for the task.",
+        "not_here": "A description of the audience and background (`I — Context and background`) or response style (`P — Response style`).",
+        "when_empty": "When the instruction in `S — Task` and the style in `P — Response style` are enough for the task.",
+        "bad": "You're a marketing and copywriting expert.",
+        "good": "You combine a service advisor's and an editor's view: every benefit becomes time saved for the driver; you reject unbacked promises."
+      }
+    },
+    {
+      "id": "crispe-i",
+      "token": "I",
+      "label": "Context and background",
+      "help": "What needs to be known about the situation?",
+      "example": "We're preparing a meeting invite for people with no technical background.",
+      "required": false,
+      "roles": [
+        "context"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Gives the behind-the-scenes background of the situation and the audience profile.",
+        "not_here": "The request for variants (`E — Response variants`) or specific style traits (`P — Response style`).",
+        "when_empty": "Only in a very simple task with no situational background.",
+        "bad": "We want to send an invite, as communication matters a lot.",
+        "good": "We're running a free Saturday headlight check before winter (Nov 14, 8 a.m.–1 p.m.) for regular customers who haven't had an inspection with us this year."
+      }
+    },
+    {
+      "id": "crispe-s",
+      "token": "S",
+      "label": "Task",
+      "help": "What should the model do?",
+      "example": "Suggest the invite's title and short opening.",
+      "required": true,
+      "roles": [
+        "goal"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Unambiguously names what the model should prepare.",
+        "not_here": "The number of variants (`E — Response variants`) or a description of style (`P — Response style`).",
+        "when_empty": "Never; this field is required.",
+        "bad": "Make an invite for the shop event.",
+        "good": "Write the subject (max 50 characters) and first paragraph (max 3 sentences) of an email invite to a free headlight alignment; include Nov 14, the hours and that it's free."
+      }
+    },
+    {
+      "id": "crispe-p",
+      "token": "P",
+      "label": "Response style",
+      "help": "How should the response be worded?",
+      "example": "Plain, factual, encouraging, no hype.",
+      "required": false,
+      "roles": [
+        "style",
+        "tone"
+      ],
+      "extra_rule_ids": [],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Sets the personality, style and tone the model should write the answer in.",
+        "not_here": "A fact about the event (`I — Context and background`) or the number of variants (`E — Response variants`).",
+        "when_empty": "When a neutral response style is enough.",
+        "bad": "Make it fun and engaging.",
+        "good": "Factual and human, in short sentences like a mechanic neighbor; no exclamation marks or ad slogans like “amazing deal”."
+      }
+    },
+    {
+      "id": "crispe-e",
+      "token": "E",
+      "label": "Response variants",
+      "help": "How many different approaches should it prepare?",
+      "example": "Three clearly different options: practical, question-based and example-based.",
+      "required": false,
+      "roles": [],
+      "extra_rule_ids": [
+        "CRISPE-E-1"
+      ],
+      "exclude_rule_ids": [],
+      "guidance": {
+        "purpose": "Asks the model for several clearly different answers (Experiment) so the user can pick the best one.",
+        "not_here": "Your own input examples (ROCKET/CARE/CREATE/RODES are for that).",
+        "when_empty": "When you need exactly one answer (then consider CO-STAR or CRAFT).",
+        "bad": "Give a few takes.",
+        "good": "Prepare 3 different options: (1) safety after dark, (2) no cost and little time (10 minutes), (3) a short opening question."
+      }
+    }
+  ]
+}
