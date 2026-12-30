@@ -1,17 +1,74 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="/prompt-me: Stop prompting. Let it prompt you." width="100%">
+  <img src="assets/cover.png" alt="PromptMe: uniksowy terminal uczy białego ludzika, jak promptować" width="480">
 </p>
 
-# Prompt Me
+<h1 align="center">Nie pisz promptów. Odpowiadaj na pytania.</h1>
 
-[English](README.md)
+<p align="center">
+  Powiedz, czego potrzebujesz. Prompt Me dopyta o to, co ważne, po jednym pytaniu,<br>
+  i odda gotowy prompt do wklejenia w dowolne AI.
+</p>
 
-**Prompt Me** autorstwa Maurycego Woźnicy — prosisz agenta o prompt,
-a on zamiast zgadywać przeprowadza z Tobą wywiad.
+<p align="center">
+  <a href="#zacznij-w-minutę"><b>Zacznij</b></a> ·
+  <a href="docs/guide.md">Instrukcja (EN)</a> ·
+  <a href="README.md">English</a>
+</p>
 
-**Nie Ty piszesz prompt. To prompt wyciąga go z Ciebie.**
+## Najlepszy prompt masz już w głowie
 
-## W przeglądarce: claude.ai
+Wiesz, czego chcesz. Trudniej zauważyć, czego nie powiedziałeś: dla kogo to jest, co nie może się
+wydarzyć, co zrobić, gdy brakuje danych. AI wypełni taką lukę domysłem, który brzmi równie pewnie
+jak fakt.
+
+Prompt Me znajduje te luki, zanim zaczną Cię kosztować.
+
+## Co zyskujesz
+
+- **Koniec z pustą kartką.** Wystarczy jedno nieskładne zdanie. Resztę wyciągną pytania.
+- **Odpowiadasz jednym słowem.** Każde pytanie ma podpowiedź i powód, dla którego pada.
+  Zgadzasz się? Piszesz „ok”.
+- **Mniej przykrych niespodzianek.** Gdy prompt dotyka plików, kont albo pieniędzy, ustalacie, co AI
+  może zrobić samo, a gdzie ma się zatrzymać.
+- **Zero teorii promptowania.** Skill sam dobiera strukturę do zadania i nie zawraca Ci nią głowy.
+- **Prompt po kontroli.** Tekst jest czytany jeszcze raz, jak przez kogoś obcego. W agentach, które
+  umieją uruchomić drugiego, robi to niezależny recenzent.
+- **Gotowe do wklejenia.** Cały prompt w jednym bloku, w Twoim języku, z nazwanymi brakami.
+
+## Zobacz różnicę
+
+Piszesz: *„Napisz mi prompt, który zamieni moje chaotyczne notatki ze spotkania w mail do klienta”.*
+
+| Bez Prompt Me | Z Prompt Me |
+|---|---|
+| Od razu dostajesz prompt z `[lukami]` albo cichymi domysłami | Dostajesz jedno pytanie, które ma znaczenie |
+| Lukę odkrywasz po wysłaniu maila | Decydujesz wcześniej: brak terminu to „do potwierdzenia” |
+| Poprawiasz i próbujesz od nowa | Wklejasz i działasz |
+
+Fragment przebiegu testowego, skrócony i przetłumaczony:
+
+> **Prompt Me:** Co zrobić, gdy w notatkach nie ma osoby odpowiedzialnej albo terminu?
+> *Proponuję:* mail pokazuje „do potwierdzenia” i nie podaje nazwisk ani dat, których nie ma w notatkach.
+> *Dlaczego to ważne:* zgadnięty termin wysłany klientowi staje się zobowiązaniem, z którego trzeba
+> się wywiązać albo wycofać.
+>
+> **Ty:** ok
+
+W naszych trzech zadaniach testowych ten sam model bez Prompt Me nie zapytał o nic. Dwa razy zostawił
+luki, a raz wymyślił regułę 30 dni i kazał agentowi nie pytać.
+
+## Do czego się przyda
+
+- **Maile i dokumenty** dla klientów, gdzie błędna obietnica kosztuje
+- **Agenci**, którzy przenoszą pliki, zmieniają ustawienia albo pracują, gdy Cię nie ma
+- **Treści**: scenariusze, posty i briefy, w których o wyniku decydują odbiorca i ton
+- **Prompty dla zespołu**, które mają działać bez Twoich wyjaśnień
+
+## Zacznij w minutę
+
+Za darmo i open source. Bez dodatkowego konta i bez doinstalowywania czegokolwiek.
+
+### W przeglądarce: claude.ai
 
 1. Pobierz [prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip).
    Nie rozpakowuj go.
@@ -30,24 +87,13 @@ programisty, wybierz „Załaduj rozpakowane” i wskaż folder `browser`.
 W przeglądarce model sam sprawdza swój prompt i mówi o tym wprost. Niezależną recenzję daje
 agent, który potrafi uruchomić osobnego recenzenta.
 
-## Instalacja w agencie
+### W Claude Code i innych agentach
 
 ```bash
 npx skills@latest add maurycywoznica/prompt-me
 ```
 
 Potem wpisz `/prompt-me` albo poproś jak zwykle: „napisz mi prompt, który…”.
-
-## Co się dzieje w agencie
-
-1. Dobiera strukturę do zadania.
-2. Pyta po jednym, z podpowiedzią. Wystarczy „ok”.
-3. Zapisuje tekst do skopiowania w `.prompt-me/<nazwa>/prompt.txt`.
-4. Daje go do sprawdzenia recenzentowi, który nie widział waszej rozmowy. Recenzent musi
-   cytować prompt, a skrypt weryfikuje każdy cytat.
-5. Dostajesz cały prompt w jednym bloku na czacie i link do TXT.
-
-Jeśli brakuje istotnej decyzji, najpierw padnie pytanie o najdroższy w skutkach błąd.
 
 ## Warto wiedzieć
 

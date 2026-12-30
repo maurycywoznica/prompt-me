@@ -1,22 +1,79 @@
 <p align="center">
-  <a href="docs/guide.md">
-    <img src="assets/banner.svg" alt="/prompt-me: Stop prompting. Let it prompt you." width="100%">
-  </a>
+  <img src="assets/cover.png" alt="PromptMe: a Unix terminal teaches a small white cartoon figure how to prompt" width="480">
 </p>
 
-# Prompt Me
+<h1 align="center">Stop writing prompts. Answer questions.</h1>
+
+<p align="center">
+  Say what you need. Prompt Me asks what matters, one question at a time,<br>
+  and hands you a finished prompt to paste into any AI.
+</p>
+
+<p align="center">
+  <a href="#get-it-in-a-minute"><b>Get it</b></a> ·
+  <a href="docs/guide.md">Guide</a> ·
+  <a href="README.pl.md">Po polsku</a>
+</p>
 
 [![test](https://github.com/maurycywoznica/prompt-me/actions/workflows/test.yml/badge.svg)](https://github.com/maurycywoznica/prompt-me/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff8a3d)](LICENSE)
 ![Python optional](https://img.shields.io/badge/python-optional-14181f)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea043)
 
-**[Prompt Me](docs/guide.md)** by Maurycy Woźnica —
-ask your agent for a prompt and it interviews you instead of guessing. [Po polsku](README.pl.md)
+## The best prompt is already in your head
 
-The full prompt appears in one chat block. An agent also saves it at `.prompt-me/<name>/prompt.txt`.
+You know what you want. The hard part is noticing what you forgot to say: who it is for, what
+must never happen, what to do when something is missing. Leave that out and the AI fills the gap
+with a guess that sounds just as sure as a fact.
 
-## In the browser: claude.ai
+Prompt Me finds those gaps before they cost you anything.
+
+## What you get
+
+- **No blank page.** Start with one messy sentence. The questions do the rest.
+- **Answers you can give in a word.** Every question comes with a suggestion and the reason it
+  matters. Agree? Type "ok".
+- **Fewer nasty surprises.** If the prompt touches your files, accounts or money, it settles
+  what the AI may do alone and where it must stop.
+- **No prompting theory.** It picks a structure that fits your task and keeps the jargon to itself.
+- **A prompt that has been checked.** It is reread as a stranger would read it. In agents that can
+  start a second one, an independent reviewer does that.
+- **Ready to paste.** The whole prompt in one block, in your language, with open gaps named.
+
+## See the difference
+
+You type: *"Write me a prompt that turns my messy meeting notes into a follow-up email to the client."*
+
+| Without Prompt Me | With Prompt Me |
+|---|---|
+| You get a prompt at once, with `[blanks]` or quiet guesses | You get one question that matters |
+| You find the gap after the email is sent | You decide first: a missing deadline shows as "TBC" |
+| You rewrite and try again | You paste and go |
+
+A moment from a test run, shortened:
+
+> **Prompt Me:** What should happen when the notes don't name an owner or a due date?
+> *My suggestion:* the email shows "TBC", and nobody gets a name or date the notes don't give.
+> *Why it matters:* a guessed deadline sent to a client becomes a commitment you then have to keep
+> or walk back.
+>
+> **You:** ok
+
+In our three test tasks, the same model without Prompt Me asked nothing. Twice it left blanks,
+and once it made up a 30-day rule and told the agent not to ask.
+
+## Good for
+
+- **Emails and documents** that go to clients, where a wrong promise is expensive
+- **Agents** that will move files, change settings or work while you are away
+- **Content** such as scripts, posts and briefs, where audience and tone decide the result
+- **Prompts you share** with a team, which have to work without you explaining them
+
+## Get it in a minute
+
+Free and open source. No extra account, nothing else to install.
+
+### In the browser: claude.ai
 
 1. Download [prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip).
    Leave it zipped.
@@ -35,7 +92,7 @@ developer mode, choose **Load unpacked** and select the `browser` directory.
 In a browser chat the model checks its own prompt and says so. With an agent that can start
 a separate reviewer, the check is independent.
 
-## Agent quickstart
+### In Claude Code and other agents
 
 ```bash
 npx skills@latest add maurycywoznica/prompt-me
@@ -61,40 +118,6 @@ claude plugin install prompt-me@maurycywoznica
 
 </details>
 
-## Why
-
-A model asked for a prompt fills the gaps with guesses, and the guesses look just as
-confident as the facts. On three test tasks without the skill (Claude Haiku 5.5) it asked
-nothing. In two it left `[blanks]` for you to fill, and in the third it made up a 30-day rule
-and told the agent to act without asking.
-
-prompt-me fixes that in three moves:
-
-- **It asks first.** One question at a time, each with a suggested answer. "ok" is enough.
-- **It uses a framework.** The one that fits your task is selected internally.
-- **Someone else checks.** A reviewer that never saw your chat must quote the prompt to pass
-  it, and a script verifies every quote.
-
-## What it looks like
-
-From a test run, shortened:
-
-> **You:** Write me a prompt that turns my messy meeting notes into a follow-up email to the client.
->
-> **prompt-me:** What should the email do?
-> *My suggestion:* recap the decisions made, then list each action item with its owner and due date.
->
-> **You:** Yes, decisions plus who does what and by when. Under 200 words.
->
-> **prompt-me:** What should happen when the notes don't name an owner or a due date?
-> *My suggestion:* the email shows "TBC", and nobody gets a name or date the notes don't give.
-> *Why it matters:* a guessed deadline sent to a client becomes a commitment you then have to keep
-> or walk back.
->
-> **You:** ok
-
-Two more questions later, the prompt was written and passed the check on the second review.
-
 ## How it works
 
 ```mermaid
@@ -109,8 +132,9 @@ flowchart TD
     E -->|pass| F[Your prompt]
 ```
 
-The full story is in the [guide](docs/guide.md); every framework and all 33
-quality conditions are in the [reference](docs/reference.md).
+In a browser chat the model does the check itself and tells you so. Want the details? Read the
+[guide](docs/guide.md), or see every framework and all 33 quality conditions in the
+[reference](docs/reference.md).
 
 ## Good to know
 
