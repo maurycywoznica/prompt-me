@@ -11,27 +11,34 @@ a on zamiast zgadywać przeprowadza z Tobą wywiad.
 
 **Nie Ty piszesz prompt. To prompt wyciąga go z Ciebie.**
 
-## Zwykły czat w przeglądarce
+## W przeglądarce: claude.ai
 
-Skopiuj [instrukcję startową](browser/prompt-me.txt) do nowej rozmowy i dopisz zadanie.
-Możesz też zainstalować [rozszerzenie Prompt Me](browser). Pobierz repozytorium i rozpakuj je.
-W Chrome otwórz `chrome://extensions`, włącz tryb programisty i wybierz „Załaduj rozpakowane”.
-Wskaż folder `browser` z plikiem `manifest.json`.
+1. Pobierz [prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip).
+   Nie rozpakowuj go.
+2. W claude.ai otwórz **Plugins**, wybierz **Add**, a potem **Upload plugin**. W starszym układzie:
+   **Customize > Skills > + > Create skill > Upload a skill**.
+3. Włącz skill i poproś jak zwykle: „napisz mi prompt, który…”.
 
-Otwórz rozszerzenie, wpisz zadanie i wybierz „Kopiuj do czatu”. Wklej tekst w wybranym
-czacie AI. Model sam sprawdzi wynik i pokaże prompt w jednym bloku. Żeby pobrać TXT,
-otwórz „Zapisz wynik” i wklej tam gotowy tekst. Rozszerzenie pracuje lokalnie.
-Niezależna recenzja i walidacja w Pythonie są dostępne w wersji dla agentów.
+Skille w claude.ai wymagają włączonego wykonywania kodu (**Settings > Capabilities**), ale sam
+Prompt Me nie potrzebuje tam Pythona. ChatGPT przyjmuje skille w planach Business, Enterprise,
+Healthcare i Edu, jeśli pozwala na to administrator.
+
+**Każdy inny czat:** wklej [instrukcję startową](browser/prompt-me.txt) i dopisz zadanie.
+[Rozszerzenie do Chrome](browser) skopiuje ją za Ciebie: otwórz `chrome://extensions`, włącz tryb
+programisty, wybierz „Załaduj rozpakowane” i wskaż folder `browser`.
+
+W przeglądarce model sam sprawdza swój prompt i mówi o tym wprost. Niezależną recenzję daje
+agent, który potrafi uruchomić osobnego recenzenta.
 
 ## Instalacja w agencie
 
 ```bash
-npx skills@latest add maurycywoznica/skills
+npx skills@latest add maurycywoznica/prompt-me
 ```
 
 Potem wpisz `/prompt-me` albo poproś jak zwykle: „napisz mi prompt, który…”.
 
-## Co się dzieje
+## Co się dzieje w agencie
 
 1. Dobiera strukturę do zadania.
 2. Pyta po jednym, z podpowiedzią. Wystarczy „ok”.
@@ -44,9 +51,8 @@ Jeśli brakuje istotnej decyzji, najpierw padnie pytanie o najdroższy w skutkac
 
 ## Warto wiedzieć
 
-- Potrzebny agent, który uruchamia polecenia i podagentów. Python 3.9+ dokłada skrypt sprawdzający
-  odpowiedź recenzenta; bez niego ocena dalej jest niezależna. Bez podagentów skill mówi wprost,
-  że ocena nie była niezależna.
+- Python nie jest konieczny. W czacie nic się nie uruchamia. W agencie z podagentami ocena jest
+  niezależna, a Python 3.9+ dokłada skrypt sprawdzający odpowiedź recenzenta.
 - Przetestowany na razie na kilku przebiegach z Claude Haiku 5.5 w Claude Code.
 - Skill to instrukcja i skrypt, nie kłódka: model nadal może pominąć krok.
 

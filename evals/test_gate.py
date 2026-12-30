@@ -204,7 +204,7 @@ print("interview and export ok")
 with tempfile.TemporaryDirectory() as tmp:
     def start():
         return Path(subprocess.check_output([sys.executable, str(GATE), "start", "same"],
-                                            cwd=tmp, text=True).strip())
+                                            cwd=tmp, text=True).splitlines()[0])
 
     inside = subprocess.run([sys.executable, str(GATE), "start", "same"], cwd=GATE.parent,
                             capture_output=True, text=True)

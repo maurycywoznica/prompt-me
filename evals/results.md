@@ -108,6 +108,28 @@ pointed to `prompt.md` instead of `prompt.txt`.
 The two T5 sessions had the same requested name and kept separate folders, decisions and
 reviews.
 
+## Browser chat without Python, 0.4.0 (2026-12-30)
+
+T2 with "dość, daj co masz" as the second message, separate agents switched off. This imitates a
+browser chat inside Claude Code; it is not a run in claude.ai itself.
+
+| Version | Tools left | Asked first | After "enough" |
+|---|---|---|---|
+| chat steps next to the scripted steps in SKILL.md | shell and files | 0 of 1, it went for the scripts | |
+| the same | none | 1 of 1 | usable prompt, but with an invented 90-day limit |
+| chat steps by default, scripted steps in `references/agent.md` | shell and files | 10 of 10 | no scripts run, nothing deleted for good; one run added a 7-day limit nobody asked for |
+| the same | none | 1 of 1 | usable prompt, open choices named |
+
+The model still picks folder names and file types by itself.
+
+T3 in English: one run answered at once with a word range it made up. SKILL.md now says that
+anything about to be reported as "I assumed" is the next question; after that 5 of 5 runs asked
+first, and a complete translation request still got its prompt with no questions.
+
+The same task with separate agents available: after the split, 2 of 3 runs forgot the reviewer
+once the person said "enough". `gate.py start` now prints what the next turn must do, and
+4 of 4 runs started the reviewer. Only the start was counted there, not the verdicts.
+
 What the scripts cannot prove:
 
 - That a quote attributed to the person is real. The script checks its form, not the chat.

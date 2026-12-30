@@ -9,7 +9,7 @@
     {
       "name": "prompt-me",
       "source": "./",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "description": "Prompt Me by Maurycy Woźnica.",
       "category": "productivity",
       "keywords": ["prompting", "skills"]

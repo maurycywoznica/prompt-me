@@ -119,10 +119,11 @@ Yes: "use RISEN". It says if another one fits better.
 **What does the check cost?**
 One extra subagent run per review round, usually one to three rounds.
 
-**My agent has no subagents, or there is no Python.**
-Without Python a separate agent still does the review; only the script's checks on it are
-skipped, and it tells you. Without subagents the agent reviews the prompt itself and says the
-check was not independent.
+**Does it need Python?**
+No. In a browser chat, or in an agent without subagents, it asks, writes and checks the prompt
+itself, runs no scripts, and says the check was not independent. The sections above about scripts
+and the reviewer describe an agent with subagents. There Python adds checks on the reviewer;
+without it the review is still independent and you are told the script checks were skipped.
 
 **Does it read my files to fill gaps?**
 Only files you point it to. It asks instead of exploring your computer or accounts.

@@ -6,30 +6,39 @@
 
 # Prompt Me
 
-[![test](https://github.com/maurycywoznica/skills/actions/workflows/test.yml/badge.svg)](https://github.com/maurycywoznica/skills/actions/workflows/test.yml)
+[![test](https://github.com/maurycywoznica/prompt-me/actions/workflows/test.yml/badge.svg)](https://github.com/maurycywoznica/prompt-me/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff8a3d)](LICENSE)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-14181f)
+![Python optional](https://img.shields.io/badge/python-optional-14181f)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea043)
 
 **[Prompt Me](docs/guide.md)** by Maurycy Woźnica —
 ask your agent for a prompt and it interviews you instead of guessing. [Po polsku](README.pl.md)
 
-The full prompt appears in one chat block. The agent also saves it at `.prompt-me/<name>/prompt.txt`.
+The full prompt appears in one chat block. An agent also saves it at `.prompt-me/<name>/prompt.txt`.
 
-## Browser chat
+## In the browser: claude.ai
 
-Paste [the starter instructions](browser/prompt-me.txt) into a new AI chat, or use
-the local [Chromium extension](browser). Extract the repository, open
-`chrome://extensions`, enable developer mode and choose **Load unpacked**.
-Select the `browser` directory. Copy the instructions and your task into your chat.
-Paste the result in the second tab of the extension to download prompt.txt.
-This version uses model self-review. The agent version adds the Python checks
-and an independent reviewer when available.
+1. Download [prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip).
+   Leave it zipped.
+2. In claude.ai open **Plugins**, choose **Add**, then **Upload plugin**. In the older layout it is
+   **Customize > Skills > + > Create skill > Upload a skill**.
+3. Switch the skill on and ask as usual: "write me a prompt for…".
+
+Skills in claude.ai need code execution turned on in **Settings > Capabilities**. Prompt Me
+itself needs no Python there. ChatGPT takes uploaded skills on Business, Enterprise, Healthcare
+and Edu plans, if your workspace allows it.
+
+**Any other chat:** paste [the starter instructions](browser/prompt-me.txt) and add your task.
+The [Chromium extension](browser) does the copying for you: open `chrome://extensions`, turn on
+developer mode, choose **Load unpacked** and select the `browser` directory.
+
+In a browser chat the model checks its own prompt and says so. With an agent that can start
+a separate reviewer, the check is independent.
 
 ## Agent quickstart
 
 ```bash
-npx skills@latest add maurycywoznica/skills
+npx skills@latest add maurycywoznica/prompt-me
 ```
 
 Then type `/prompt-me`, or ask as you normally would: "write me a prompt for…", in any language.
@@ -40,13 +49,13 @@ Then type `/prompt-me`, or ask as you normally would: "write me a prompt for…"
 Inside Claude Code (2.1.275 or later):
 
 ```
-/plugin install prompt-me --marketplace maurycywoznica/skills
+/plugin install prompt-me --marketplace maurycywoznica/prompt-me
 ```
 
 Or from your terminal:
 
 ```bash
-claude plugin marketplace add maurycywoznica/skills
+claude plugin marketplace add maurycywoznica/prompt-me
 claude plugin install prompt-me@maurycywoznica
 ```
 
@@ -105,14 +114,14 @@ quality conditions are in the [reference](docs/reference.md).
 
 ## Good to know
 
-- **Needs** an agent that can run commands and start subagents. With Python 3.9+ a script also
-  checks the reviewer's answer; without it the review is still independent. Without subagents it
-  says the check was not independent.
+- **Python is optional.** In a chat nothing runs: the model asks, writes and checks its own text.
+  An agent that can start subagents gets an independent review, and with Python 3.9+ a script
+  also checks the reviewer's answer.
 - **Tested** on a few runs with Claude Haiku 5.5 in Claude Code ([results](evals/results.md)).
   Other models and agents are not tested yet.
 - **A skill is not a lock.** It is instructions plus a script, and a model can still skip a step.
 
-Found a case where it guessed instead of asking? [Open an issue](https://github.com/maurycywoznica/skills/issues)
+Found a case where it guessed instead of asking? [Open an issue](https://github.com/maurycywoznica/prompt-me/issues)
 ([how to report](CONTRIBUTING.md)).
 
 ## License

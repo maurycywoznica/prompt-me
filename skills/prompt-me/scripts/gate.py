@@ -353,6 +353,9 @@ def main() -> int:
         base = cwd / ".prompt-me"
         base.mkdir(exist_ok=True)
         print(tempfile.mkdtemp(prefix=name + "-", dir=base))
+        print("NEXT TURN: whatever they answer, \"enough\" included, update decisions.json, run "
+              "interview_gate.py and go on with references/agent.md. A prompt typed into the chat "
+              "without the separate reviewer and deliver is a failed run.")
         return 0
     commands = {"prepare": prepare, "check": check, "deliver": deliver}
     if len(sys.argv) == 5 and sys.argv[1] == "deliver" and sys.argv[4] == "--draft":
