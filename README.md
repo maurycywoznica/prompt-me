@@ -98,8 +98,8 @@ and Edu plans, if your workspace allows it.
 The [Chromium extension](browser) does the copying for you: open `chrome://extensions`, turn on
 developer mode, choose **Load unpacked** and select the `browser` directory.
 
-In a browser chat the model picks the structure on its own judgement, checks its own prompt and
-says so. The built-in framework set is used in agents. With an agent that can start
+The framework set is the same everywhere. In a browser chat the model checks its own prompt and
+says so. With an agent that can start
 a separate reviewer, the check is independent.
 
 ### In Claude Code and other agents

@@ -48,13 +48,16 @@ Look at your own tools. Is there one that starts a separate agent (Agent, Task, 
    suggested answer and one sentence on why it matters. Start with the choice that changes
    the scope or cannot be undone. Wait. "ok" accepts the suggestion. Repeat. A request
    that settles all of step 1 needs zero questions. If you are about to write "I assumed…"
-   about something they were never asked, that is your next question, not a line in the reply. When an answer changes, recheck what depended on it.
+   about something they were never asked, that is your next question, not a line in the reply.
+   When an answer changes, recheck what depended on it.
 3. If the prompt will act on files, accounts, money or other systems, settle what it may do
    alone, where it stops, and what it does when something fails.
 4. Stop if you have a tool that starts a separate agent and a shell: read
    `references/agent.md` now and write the prompt that way. Otherwise go on.
-   Write the prompt in the person's language, headings included. Pick the structure
-   silently and never name it. The other model sees neither this chat nor local files.
+   Write the prompt in the person's language, headings included. Take
+   the one framework from the table below that fits the task best and give the prompt its
+   parts, in that order, under plain headings. Skip a part that would only repeat another
+   or that you would have to invent. Never name the framework or show its letters. The other model sees neither this chat nor local files.
    Data that arrives later goes in a closing input section.
    Leave no other blanks such as "[client name]": say where to take the value from and what
    to do when it is missing.
@@ -67,9 +70,25 @@ Look at your own tools. Is there one that starts a separate agent (Agent, Task, 
    longer than any inside the prompt. If you can create files, also attach the identical
    text as prompt.txt.
 
-After "enough", when these steps apply: write it, do step 5 and name each unsettled choice in the line before the
-block. Where the choice could cause harm, the prompt takes the option that can be undone.
+After "enough", when these steps apply: write it, do step 5 and name each unsettled
+choice in the line before the block. Where the choice could cause harm, the prompt takes the
+option that can be undone.
 
 If you read `references/agent.md` earlier in this conversation, these steps are not yours in
 any later turn, "enough" included: the next thing you do is run its scripts and start the
 reviewer, not reply.
+
+## Frameworks
+
+| Framework | Use for | Parts, in order |
+|---|---|---|
+| `rtf` | quick, simple task, no real brief | role, task, format |
+| `race` | short task brief with role, context and a clear command | role, action, context, execute |
+| `care` | work governed by rules and examples: editing, interface copy, repeated formats | context, ask, rules, examples |
+| `craft` | messages and documents where format and tone matter separately | context, role, action, output format, tone |
+| `co-star` | content and communication shaped to an audience; style and tone differ | context, objective, style, tone, audience, response format |
+| `create` | content briefs with examples, adjustments and a fixed format | character, request, examples, adjustments, type of output, extra instructions |
+| `crispe` | a perspective plus several variants of the answer | capacity and role, context and background, task, response style, response variants |
+| `rodes` | pattern-based tasks where the model should check it understood the brief | role, objective, details and constraints, examples, sense check |
+| `risen` | work in stages with a clear end and limits | role, instructions, steps, end goal, narrowing |
+| `rocket` | fuller operational or agent tasks: files, accounts, tools, handover to another session | role, objective, context, key information and rules, examples, output template and tone |

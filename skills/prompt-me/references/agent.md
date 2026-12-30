@@ -23,20 +23,8 @@ Without Python, create a unique folder under .prompt-me/ with a random suffix.
 A file link alone is incomplete. Keep the framework choice and field codes private.
 Never append a framework list, build notes or review report to the prompt.
 
-Choose a provisional structure silently. Switch if the interview changes the task.
-
-| Framework | Use for |
-|---|---|
-| `rtf` | quick, simple task, no real brief |
-| `race` | short task brief with role, context and a clear command |
-| `care` | work governed by rules and examples: editing, interface copy, repeated formats |
-| `craft` | messages and documents where format and tone matter separately |
-| `co-star` | content and communication shaped to an audience; style and tone differ |
-| `create` | content briefs with examples, adjustments and a fixed format |
-| `crispe` | a perspective plus several variants of the answer |
-| `rodes` | pattern-based tasks where the model should check it understood the brief |
-| `risen` | work in stages with a clear end and limits |
-| `rocket` | fuller operational or agent tasks: files, accounts, tools, handover to another session |
+Choose a provisional framework from the table in SKILL.md silently. Switch if the interview
+changes the task.
 
 ## 2. Interview one decision at a time
 

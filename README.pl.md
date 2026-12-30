@@ -93,8 +93,8 @@ Healthcare i Edu, jeśli pozwala na to administrator.
 [Rozszerzenie do Chrome](browser) skopiuje ją za Ciebie: otwórz `chrome://extensions`, włącz tryb
 programisty, wybierz „Załaduj rozpakowane” i wskaż folder `browser`.
 
-W przeglądarce model dobiera strukturę według własnej oceny, sam sprawdza swój prompt i mówi
-o tym wprost. Gotowy zestaw frameworków działa w agencie. Niezależną recenzję daje
+Zestaw frameworków jest wszędzie ten sam. W przeglądarce model sam sprawdza swój prompt i mówi
+o tym wprost. Niezależną recenzję daje
 agent, który potrafi uruchomić osobnego recenzenta.
 
 ### W Claude Code i innych agentach

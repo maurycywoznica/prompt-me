@@ -130,6 +130,11 @@ The same task with separate agents available: after the split, 2 of 3 runs forgo
 once the person said "enough". `gate.py start` now prints what the next turn must do, and
 4 of 4 runs started the reviewer. Only the start was counted there, not the verdicts.
 
+The framework table then moved into SKILL.md, so browser chats use the same set as agents. Five
+more runs without separate agents: all gave a usable prompt; a content request came out with the
+CO-STAR parts in order, the folder task once in ROCKET parts and once only loosely in any.
+No run named its framework.
+
 What the scripts cannot prove:
 
 - That a quote attributed to the person is real. The script checks its form, not the chat.

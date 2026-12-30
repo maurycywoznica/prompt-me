@@ -231,3 +231,10 @@ with tempfile.TemporaryDirectory() as tmp:
     (d / "prompt.txt").write_text("wrong", encoding="utf-8")
     assert gate("deliver", d)[0] == 2
 print("unique runs and chat delivery ok")
+
+# SKILL.md carries the framework parts for chats that open no other file. Keep it in step.
+skill = (GATE.parents[1] / "SKILL.md").read_text(encoding="utf-8")
+for path in sorted((GATE.parents[1] / "frameworks").glob("*.json")):
+    parts = ", ".join(f["label"].lower() for f in json.loads(path.read_text(encoding="utf-8"))["fields"])
+    assert f"| `{path.stem}` |" in skill and f"| {parts} |" in skill, path.stem
+print("framework table ok")
