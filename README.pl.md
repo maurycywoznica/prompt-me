@@ -1,120 +1,134 @@
 <p align="center">
-  <img src="assets/cover.png" alt="PromptMe: uniksowy terminal uczy białego ludzika, jak promptować" width="480">
-</p>
-
-<h1 align="center">Nie pisz promptów. Odpowiadaj na pytania.</h1>
-
-<p align="center">
-  Powiedz, czego potrzebujesz. Prompt Me dopyta o to, co ważne, po jednym pytaniu,<br>
-  i odda gotowy prompt do wklejenia w dowolne AI.
+  <img src="assets/hero-pl.png" width="100%" alt="PromptMe. Twórz prompty, które dają realny efekt. Przyjazny terminal uczy białego ludzika.">
 </p>
 
 <p align="center">
-  <a href="#zacznij-w-minutę"><b>Zacznij</b></a> ·
-  <a href="docs/guide.md">Instrukcja (EN)</a> ·
+  <a href="https://github.com/maurycywoznica/prompt-me/releases/latest"><img src="https://img.shields.io/github/v/release/maurycywoznica/prompt-me?style=flat-square&color=ff8a3d&label=wersja" alt="Wersja"></a>
+  <img src="https://img.shields.io/badge/dzia%C5%82a_w-Claude_%C2%B7_ChatGPT_%C2%B7_agentach-ff8a3d?style=flat-square" alt="Działa w Claude, ChatGPT i agentach">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-ff8a3d?style=flat-square" alt="Licencja MIT"></a>
+</p>
+
+<p align="center">
+  <a href="#instalacja"><b>Instalacja</b></a> &nbsp;·&nbsp;
+  <a href="#framework-dobrany-do-zadania">Frameworki</a> &nbsp;·&nbsp;
+  <a href="docs/guide.md">Przewodnik (EN)</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
 
-## Piszesz prompty, a wyniki dalej nie takie?
+<br>
 
-Poprawiasz jedno zdanie, potem drugie, zaczynasz od nowa. Praca z AI miała oszczędzać czas,
-a zabiera go coraz więcej.
+## Twoje prompty stać na lepsze wyniki
 
-Zwykle nie chodzi o to, że źle piszesz. AI nie dostało wszystkiego, czego potrzebuje, i resztę
-zgadło: dla kogo to jest, co nie może się wydarzyć, co zrobić, gdy brakuje danych.
+Poprawiasz ten sam prompt trzeci raz? AI nie wie czegoś, co wiesz tylko Ty, więc zgaduje.
 
-**Odpowiedzią jest Prompt Me.** Mówisz, co chcesz zrobić, a on:
+**PromptMe najpierw Cię o to zapyta.** Potem ułoży prompt we frameworku stworzonym do takich zadań.
 
-1. **Zbiera od Ciebie to, co potrzebne do zadania.** Pyta po kolei i od razu podpowiada odpowiedź.
-2. **Dobiera framework, który najlepiej do niego pasuje.** Inny do maila, inny do scenariusza, inny
-   dla agenta, który działa na Twoich plikach. Wybiera z [gotowego zestawu](docs/reference.md).
-3. **Oddaje gotowy prompt.** Wklejasz go i wracasz do swojej pracy.
+<br>
 
-Ty znasz swoje zadanie. Prompt Me wie, o co zapytać.
+<img src="assets/difference-pl.png" width="100%" alt="Ta sama prośba dwa razy. Bez PromptMe AI dopisuje limit 30 dni i każe agentowi działać bez pytania. Z PromptMe pyta, czy wolno usuwać pliki, proponuje samo przenoszenie, a prompt mówi: niczego nie usuwaj.">
 
-## Co zyskujesz
+<p align="center"><sub>Na podstawie naszych <a href="evals/results.md">testów</a>, w skrócie.</sub></p>
 
-- **Koniec z pustą kartką.** Wystarczy jedno nieskładne zdanie. Resztę wyciągną pytania.
-- **Odpowiadasz jednym słowem.** Każde pytanie ma podpowiedź i powód, dla którego pada.
-  Zgadzasz się? Piszesz „ok”.
-- **Mniej przykrych niespodzianek.** Gdy prompt dotyka plików, kont albo pieniędzy, ustalacie, co AI
-  może zrobić samo, a gdzie ma się zatrzymać.
-- **Zero teorii promptowania.** Nie musisz znać żadnego frameworka ani wiedzieć, który wybrać.
-- **Prompt po kontroli.** Tekst jest czytany jeszcze raz, jak przez kogoś obcego. W agentach, które
-  umieją uruchomić drugiego, robi to niezależny recenzent.
-- **Gotowe do wklejenia.** Cały prompt w jednym bloku, w Twoim języku, z nazwanymi brakami.
+## Trzy kroki do dobrego prompta
 
-## Zobacz różnicę
+<img src="assets/steps-pl.png" width="100%" alt="1. Powiedz, czego chcesz. 2. Odpowiedz na kilka pytań z podpowiedziami. 3. Wklej gotowy prompt.">
 
-Piszesz: *„Napisz mi prompt, który zamieni moje chaotyczne notatki ze spotkania w mail do klienta”.*
+## Instalacja
 
-| Bez Prompt Me | Z Prompt Me |
-|---|---|
-| Od razu dostajesz prompt z `[lukami]` albo cichymi domysłami | Dostajesz jedno pytanie, które ma znaczenie |
-| Lukę odkrywasz po wysłaniu maila | Decydujesz wcześniej: brak terminu to „do potwierdzenia” |
-| Poprawiasz i próbujesz od nowa | Wklejasz i działasz |
+### Claude.ai
 
-Fragment przebiegu testowego, skrócony i przetłumaczony:
+1. **[Pobierz prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip)** i nie rozpakowuj go.
+2. Wejdź w **Plugins → Add → Upload plugin** i wybierz plik.
+3. Włącz skill i napisz: *„Napisz mi prompt, który…”*
 
-> **Prompt Me:** Co zrobić, gdy w notatkach nie ma osoby odpowiedzialnej albo terminu?
-> *Proponuję:* mail pokazuje „do potwierdzenia” i nie podaje nazwisk ani dat, których nie ma w notatkach.
-> *Dlaczego to ważne:* zgadnięty termin wysłany klientowi staje się zobowiązaniem, z którego trzeba
-> się wywiązać albo wycofać.
->
-> **Ty:** ok
-
-W naszych trzech zadaniach testowych ten sam model bez Prompt Me nie zapytał o nic. Dwa razy zostawił
-luki, a raz wymyślił regułę 30 dni i kazał agentowi nie pytać.
-
-## Do czego się przyda
-
-- **Maile i dokumenty** dla klientów, gdzie błędna obietnica kosztuje
-- **Agenci**, którzy przenoszą pliki, zmieniają ustawienia albo pracują, gdy Cię nie ma
-- **Treści**: scenariusze, posty i briefy, w których o wyniku decydują odbiorca i ton
-- **Prompty dla zespołu**, które mają działać bez Twoich wyjaśnień
-
-## Zacznij w minutę
-
-Za darmo i open source. Bez dodatkowego konta i bez doinstalowywania czegokolwiek.
-
-### W przeglądarce: claude.ai
-
-1. Pobierz [prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip).
-   Nie rozpakowuj go.
-2. W claude.ai otwórz **Plugins**, wybierz **Add**, a potem **Upload plugin**. W starszym układzie:
-   **Customize > Skills > + > Create skill > Upload a skill**.
-3. Włącz skill i poproś jak zwykle: „napisz mi prompt, który…”.
-
-Skille w claude.ai wymagają włączonego wykonywania kodu (**Settings > Capabilities**), ale sam
-Prompt Me nie potrzebuje tam Pythona. ChatGPT przyjmuje skille w planach Business, Enterprise,
-Healthcare i Edu, jeśli pozwala na to administrator.
-
-**Każdy inny czat:** wklej [instrukcję startową](browser/prompt-me.txt) i dopisz zadanie.
-[Rozszerzenie do Chrome](browser) skopiuje ją za Ciebie: otwórz `chrome://extensions`, włącz tryb
-programisty, wybierz „Załaduj rozpakowane” i wskaż folder `browser`.
-
-Zestaw frameworków jest wszędzie ten sam. W przeglądarce model sam sprawdza swój prompt i mówi
-o tym wprost. Niezależną recenzję daje
-agent, który potrafi uruchomić osobnego recenzenta.
-
-### W Claude Code i innych agentach
+### Claude Code i inne agenty
 
 ```bash
 npx skills@latest add maurycywoznica/prompt-me
 ```
 
-Potem wpisz `/prompt-me` albo poproś jak zwykle: „napisz mi prompt, który…”.
+<details>
+<summary><b>ChatGPT, Gemini i każdy inny czat</b></summary>
+<br>
+
+Wklej do czatu [tę instrukcję](browser/prompt-me.txt) i dopisz swoje zadanie. Bez instalacji.
+
+Używasz często? [Rozszerzenie do Chrome](browser) skopiuje ją za Ciebie: otwórz `chrome://extensions`, włącz tryb programisty, wybierz **Załaduj rozpakowane** i wskaż folder `browser`.
+
+ChatGPT w planach Business, Enterprise, Healthcare i Edu przyjmuje też wgrane skille, jeśli pozwala na to administrator.
+
+</details>
+
+<details>
+<summary><b>Wtyczka do Claude Code</b></summary>
+<br>
+
+```bash
+claude plugin marketplace add maurycywoznica/prompt-me
+claude plugin install prompt-me@maurycywoznica
+```
+
+</details>
+
+<details>
+<summary><b>Nie widzisz go w Claude.ai?</b></summary>
+<br>
+
+Włącz wykonywanie kodu w **Settings → Capabilities**. Claude.ai wymaga tego dla skilli. W starszym układzie wgraj plik przez **Customize → Skills → + → Create skill → Upload a skill**.
+
+</details>
+
+## Framework dobrany do zadania
+
+Nie musisz żadnego znać ani wybierać. PromptMe dopasuje go do zadania.
+
+| Czego potrzebujesz | Po co sięga PromptMe |
+|:---|:---|
+| Posty, artykuły, treści dla konkretnego odbiorcy | **CO-STAR** |
+| Maile i dokumenty | **CRAFT** |
+| Briefy treści z przykładami | **CREATE** |
+| Kilka wariantów do wyboru | **CRISPE** |
+| Redakcja i praca według stałych zasad | **CARE** |
+| Praca według wzoru, który już lubisz | **RODES** |
+| Zadania wykonywane etapami | **RISEN** |
+| Agenci pracujący na plikach, kontach i narzędziach | **ROCKET** |
+| Krótkie briefy z jasnym poleceniem | **RACE** |
+| Szybkie, proste zadania | **RTF** |
+
+[Zobacz, co jest w każdym frameworku →](docs/reference.md)
 
 ## Warto wiedzieć
 
-- Python nie jest konieczny. W czacie nic się nie uruchamia. W agencie z podagentami ocena jest
-  niezależna, a Python 3.9+ dokłada skrypt sprawdzający odpowiedź recenzenta.
-- Przetestowany na razie na kilku przebiegach z Claude Haiku 5.5 w Claude Code.
-- Skill to instrukcja i skrypt, nie kłódka: model nadal może pominąć krok.
+<details>
+<summary><b>Kto sprawdza prompt?</b></summary>
+<br>
 
-Pełna dokumentacja po angielsku: [instrukcja](docs/guide.md) i
-[frameworki oraz warunki jakości](docs/reference.md).
+W czacie przeglądarkowym model sam czyta swój tekst jeszcze raz i mówi o tym wprost. W Claude Code i innych agentach, które umieją uruchomić drugiego, prompt musi zatwierdzić osobny recenzent, który nie widział Waszej rozmowy.
 
-## Licencja
+</details>
 
-[MIT](LICENSE)
+<details>
+<summary><b>Czy potrzebuję Pythona?</b></summary>
+<br>
+
+Nie. W agentach Python 3.9+ dodatkowo sprawdza pracę recenzenta.
+
+</details>
+
+<details>
+<summary><b>Jak dobrze jest przetestowany?</b></summary>
+<br>
+
+Na niewielkiej liczbie prób z Claude Haiku 5.5 w Claude Code. [Wszystkie wyniki są jawne](evals/results.md), także nieudane. Model nadal może pominąć krok.
+
+</details>
+
+<br>
+
+<p align="center">
+  <b>Oszczędził Ci poprawek?</b> Zostaw ⭐, żeby trafili na niego inni.
+</p>
+
+<p align="center">
+  <sub>Autor: <a href="https://github.com/maurycywoznica">Maurycy Woźnica</a> · <a href="LICENSE">MIT</a> · <a href="CONTRIBUTING.md">Współtwórz</a> · <a href="https://github.com/maurycywoznica/prompt-me/issues">Zgłoś problem</a></sub>
+</p>

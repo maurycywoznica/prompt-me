@@ -23,6 +23,10 @@ scripts/             repo tooling
   [evals/turn.sh](evals/turn.sh) starts an isolated Claude Code turn with no user settings,
   plugins or MCP servers. [evals/tasks.md](evals/tasks.md) holds the test tasks.
 
+## README images
+
+Edit the texts in `assets/src/build.py` and run it (macOS with Google Chrome).
+
 ## Releasing
 
 Raise the version in `.claude-plugin/` and `browser/manifest.json`, then attach the browser ZIP.

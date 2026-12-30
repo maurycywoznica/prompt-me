@@ -1,125 +1,67 @@
 <p align="center">
-  <img src="assets/cover.png" alt="PromptMe: a Unix terminal teaches a small white cartoon figure how to prompt" width="480">
-</p>
-
-<h1 align="center">Stop writing prompts. Answer questions.</h1>
-
-<p align="center">
-  Say what you need. Prompt Me asks what matters, one question at a time,<br>
-  and hands you a finished prompt to paste into any AI.
+  <img src="assets/hero-en.png" width="100%" alt="PromptMe. Create prompts that get real results. A friendly terminal teaches a small white cartoon figure.">
 </p>
 
 <p align="center">
-  <a href="#get-it-in-a-minute"><b>Get it</b></a> ·
-  <a href="docs/guide.md">Guide</a> ·
-  <a href="README.pl.md">Po polsku</a>
+  <a href="https://github.com/maurycywoznica/prompt-me/releases/latest"><img src="https://img.shields.io/github/v/release/maurycywoznica/prompt-me?style=flat-square&color=ff8a3d&label=version" alt="Version"></a>
+  <img src="https://img.shields.io/badge/works_in-Claude_%C2%B7_ChatGPT_%C2%B7_agents-ff8a3d?style=flat-square" alt="Works in Claude, ChatGPT and agents">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ff8a3d?style=flat-square" alt="MIT license"></a>
 </p>
 
-[![test](https://github.com/maurycywoznica/prompt-me/actions/workflows/test.yml/badge.svg)](https://github.com/maurycywoznica/prompt-me/actions/workflows/test.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-ff8a3d)](LICENSE)
-![Python optional](https://img.shields.io/badge/python-optional-14181f)
-![No dependencies](https://img.shields.io/badge/dependencies-none-2ea043)
+<p align="center">
+  <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="#the-right-framework-for-your-task">Frameworks</a> &nbsp;·&nbsp;
+  <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp;
+  <a href="README.pl.md">Polski</a>
+</p>
 
-## Still not getting the results you want from your prompts?
+<br>
 
-You fix one sentence, then another, then start over. AI was supposed to save you time, and it
-keeps taking more of it.
+## Your prompts deserve better answers
 
-The problem is rarely how you write. The AI did not get everything it needs, so it guessed the
-rest: who it is for, what must never happen, what to do when something is missing.
+Rewriting the same prompt for the third time? The AI is missing something only you know, so it guesses.
 
-**Prompt Me is the answer.** Say what you want done, and it:
+**PromptMe asks you for it first.** Then it builds the prompt in the framework made for that kind of task.
 
-1. **Collects what the task needs from you.** One question at a time, each with a suggested answer.
-2. **Picks the framework that fits the task best.** One for an email, another for a script, another
-   for an agent working on your files, all from a [built-in set](docs/reference.md).
-3. **Hands you a finished prompt.** Paste it and get back to your work.
+<br>
 
-You know your task. Prompt Me knows what to ask.
+<img src="assets/difference-en.png" width="100%" alt="The same request twice. Without PromptMe the AI adds a 30-day limit and tells the agent to act without asking. With PromptMe it asks whether files may be deleted, suggests only moving them, and the prompt says: never delete anything.">
 
-## What you get
+<p align="center"><sub>Based on our <a href="evals/results.md">test runs</a>, shortened.</sub></p>
 
-- **No blank page.** Start with one messy sentence. The questions do the rest.
-- **Answers you can give in a word.** Every question comes with a suggestion and the reason it
-  matters. Agree? Type "ok".
-- **Fewer nasty surprises.** If the prompt touches your files, accounts or money, it settles
-  what the AI may do alone and where it must stop.
-- **No prompting theory.** You don't need to know a single framework, or which one to choose.
-- **A prompt that has been checked.** It is reread as a stranger would read it. In agents that can
-  start a second one, an independent reviewer does that.
-- **Ready to paste.** The whole prompt in one block, in your language, with open gaps named.
+## Three steps to a prompt that works
 
-## See the difference
+<img src="assets/steps-en.png" width="100%" alt="1. Say what you need. 2. Answer a few questions, each with a suggestion. 3. Paste your prompt.">
 
-You type: *"Write me a prompt that turns my messy meeting notes into a follow-up email to the client."*
+## Install
 
-| Without Prompt Me | With Prompt Me |
-|---|---|
-| You get a prompt at once, with `[blanks]` or quiet guesses | You get one question that matters |
-| You find the gap after the email is sent | You decide first: a missing deadline shows as "TBC" |
-| You rewrite and try again | You paste and go |
+### Claude.ai
 
-A moment from a test run, shortened:
+1. **[Download prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip)** and leave it zipped.
+2. Go to **Plugins → Add → Upload plugin** and choose the file.
+3. Turn it on and ask: *"Write me a prompt for…"*
 
-> **Prompt Me:** What should happen when the notes don't name an owner or a due date?
-> *My suggestion:* the email shows "TBC", and nobody gets a name or date the notes don't give.
-> *Why it matters:* a guessed deadline sent to a client becomes a commitment you then have to keep
-> or walk back.
->
-> **You:** ok
-
-In our three test tasks, the same model without Prompt Me asked nothing. Twice it left blanks,
-and once it made up a 30-day rule and told the agent not to ask.
-
-## Good for
-
-- **Emails and documents** that go to clients, where a wrong promise is expensive
-- **Agents** that will move files, change settings or work while you are away
-- **Content** such as scripts, posts and briefs, where audience and tone decide the result
-- **Prompts you share** with a team, which have to work without you explaining them
-
-## Get it in a minute
-
-Free and open source. No extra account, nothing else to install.
-
-### In the browser: claude.ai
-
-1. Download [prompt-me.zip](https://github.com/maurycywoznica/prompt-me/releases/latest/download/prompt-me.zip).
-   Leave it zipped.
-2. In claude.ai open **Plugins**, choose **Add**, then **Upload plugin**. In the older layout it is
-   **Customize > Skills > + > Create skill > Upload a skill**.
-3. Switch the skill on and ask as usual: "write me a prompt for…".
-
-Skills in claude.ai need code execution turned on in **Settings > Capabilities**. Prompt Me
-itself needs no Python there. ChatGPT takes uploaded skills on Business, Enterprise, Healthcare
-and Edu plans, if your workspace allows it.
-
-**Any other chat:** paste [the starter instructions](browser/prompt-me.txt) and add your task.
-The [Chromium extension](browser) does the copying for you: open `chrome://extensions`, turn on
-developer mode, choose **Load unpacked** and select the `browser` directory.
-
-The framework set is the same everywhere. In a browser chat the model checks its own prompt and
-says so. With an agent that can start
-a separate reviewer, the check is independent.
-
-### In Claude Code and other agents
+### Claude Code and other agents
 
 ```bash
 npx skills@latest add maurycywoznica/prompt-me
 ```
 
-Then type `/prompt-me`, or ask as you normally would: "write me a prompt for…", in any language.
+<details>
+<summary><b>ChatGPT, Gemini and any other chat</b></summary>
+<br>
+
+Paste [these instructions](browser/prompt-me.txt) into the chat and add your task. Nothing to install.
+
+Use it often? The [Chrome extension](browser) copies them for you: open `chrome://extensions`, turn on developer mode, choose **Load unpacked** and select the `browser` folder.
+
+ChatGPT Business, Enterprise, Healthcare and Edu also accept uploaded skills, if your workspace allows it.
+
+</details>
 
 <details>
 <summary><b>Claude Code plugin</b></summary>
-
-Inside Claude Code (2.1.275 or later):
-
-```
-/plugin install prompt-me --marketplace maurycywoznica/prompt-me
-```
-
-Or from your terminal:
+<br>
 
 ```bash
 claude plugin marketplace add maurycywoznica/prompt-me
@@ -128,36 +70,65 @@ claude plugin install prompt-me@maurycywoznica
 
 </details>
 
-## How it works
+<details>
+<summary><b>Can't see it in Claude.ai?</b></summary>
+<br>
 
-```mermaid
-flowchart TD
-    A[You ask for a prompt] --> B[Picks a framework]
-    B --> C[Asks one question]
-    C -->|more to learn| C
-    C --> D[Writes the prompt]
-    D --> E{Independent check}
-    E -->|gap only you can fill| C
-    E -->|weak text| D
-    E -->|pass| F[Your prompt]
-```
+Turn on code execution in **Settings → Capabilities**; Claude.ai requires it for skills. In the older layout, upload the file under **Customize → Skills → + → Create skill → Upload a skill**.
 
-In a browser chat the model does the check itself and tells you so. Want the details? Read the
-[guide](docs/guide.md), or see every framework and all 33 quality conditions in the
-[reference](docs/reference.md).
+</details>
+
+## The right framework for your task
+
+You never have to pick one. PromptMe matches it to your task.
+
+| What you need | What PromptMe reaches for |
+|:---|:---|
+| Posts, articles, content for a specific audience | **CO-STAR** |
+| Emails and documents | **CRAFT** |
+| Content briefs with examples | **CREATE** |
+| Several variants to choose from | **CRISPE** |
+| Editing and work with fixed rules | **CARE** |
+| Following a pattern you already like | **RODES** |
+| Projects done in stages | **RISEN** |
+| Agents working on files, accounts and tools | **ROCKET** |
+| Short briefs with a clear command | **RACE** |
+| Quick, simple tasks | **RTF** |
+
+[See what is inside each framework →](docs/reference.md)
 
 ## Good to know
 
-- **Python is optional.** In a chat nothing runs: the model asks, writes and checks its own text.
-  An agent that can start subagents gets an independent review, and with Python 3.9+ a script
-  also checks the reviewer's answer.
-- **Tested** on a few runs with Claude Haiku 5.5 in Claude Code ([results](evals/results.md)).
-  Other models and agents are not tested yet.
-- **A skill is not a lock.** It is instructions plus a script, and a model can still skip a step.
+<details>
+<summary><b>Who checks the prompt?</b></summary>
+<br>
 
-Found a case where it guessed instead of asking? [Open an issue](https://github.com/maurycywoznica/prompt-me/issues)
-([how to report](CONTRIBUTING.md)).
+In a browser chat, the model rereads its own work and tells you so. In Claude Code and other agents that can start a second one, a separate reviewer who never saw your conversation has to approve it.
 
-## License
+</details>
 
-[MIT](LICENSE)
+<details>
+<summary><b>Do I need Python?</b></summary>
+<br>
+
+No. In agents, Python 3.9+ adds an extra check of the reviewer's work.
+
+</details>
+
+<details>
+<summary><b>How well is it tested?</b></summary>
+<br>
+
+On a small number of runs with Claude Haiku 5.5 in Claude Code. [All results are public](evals/results.md), failures included. A model can still skip a step.
+
+</details>
+
+<br>
+
+<p align="center">
+  <b>Did it save you a rewrite?</b> Leave a ⭐ so others can find it.
+</p>
+
+<p align="center">
+  <sub>Made by <a href="https://github.com/maurycywoznica">Maurycy Woźnica</a> · <a href="LICENSE">MIT</a> · <a href="CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/maurycywoznica/prompt-me/issues">Report a problem</a></sub>
+</p>
