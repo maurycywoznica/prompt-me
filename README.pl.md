@@ -2,16 +2,28 @@
   <img src="assets/banner.svg" alt="/prompt-me: Stop prompting. Let it prompt you." width="100%">
 </p>
 
-# Skills
+# Prompt Me
 
 [English](README.md)
 
-Skille dla agentów, autor: Maurycy Woźnica. Pierwszy to **prompt-me**: prosisz agenta o prompt,
+**Prompt Me** autorstwa Maurycego Woźnicy — prosisz agenta o prompt,
 a on zamiast zgadywać przeprowadza z Tobą wywiad.
 
 **Nie Ty piszesz prompt. To prompt wyciąga go z Ciebie.**
 
-## Instalacja
+## Zwykły czat w przeglądarce
+
+Skopiuj [instrukcję startową](browser/prompt-me.txt) do nowej rozmowy i dopisz zadanie.
+Możesz też zainstalować [rozszerzenie Prompt Me](browser). Pobierz repozytorium i rozpakuj je.
+W Chrome otwórz `chrome://extensions`, włącz tryb programisty i wybierz „Załaduj rozpakowane”.
+Wskaż folder `browser` z plikiem `manifest.json`.
+
+Otwórz rozszerzenie, wpisz zadanie i wybierz „Kopiuj do czatu”. Wklej tekst w wybranym
+czacie AI. Model sam sprawdzi wynik i pokaże prompt w jednym bloku. Żeby pobrać TXT,
+otwórz „Zapisz wynik” i wklej tam gotowy tekst. Rozszerzenie pracuje lokalnie.
+Niezależna recenzja i walidacja w Pythonie są dostępne w wersji dla agentów.
+
+## Instalacja w agencie
 
 ```bash
 npx skills@latest add maurycywoznica/skills
@@ -21,14 +33,14 @@ Potem wpisz `/prompt-me` albo poproś jak zwykle: „napisz mi prompt, który…
 
 ## Co się dzieje
 
-1. Wybiera jeden z 10 frameworków i mówi dlaczego.
+1. Dobiera strukturę do zadania.
 2. Pyta po jednym, z podpowiedzią. Wystarczy „ok”.
-3. Pisze prompt i zapisuje go w `.prompt-me/`.
+3. Zapisuje tekst do skopiowania w `.prompt-me/<nazwa>/prompt.txt`.
 4. Daje go do sprawdzenia recenzentowi, który nie widział waszej rozmowy. Recenzent musi
    cytować prompt, a skrypt weryfikuje każdy cytat.
-5. Dostajesz prompt, przyjęte założenia i to, czego jeszcze brakuje.
+5. Dostajesz cały prompt w jednym bloku na czacie i link do TXT.
 
-Spieszysz się? I tak padnie jedno pytanie, to, przy którym zły strzał kosztuje najwięcej.
+Jeśli brakuje istotnej decyzji, najpierw padnie pytanie o najdroższy w skutkach błąd.
 
 ## Warto wiedzieć
 
@@ -38,8 +50,8 @@ Spieszysz się? I tak padnie jedno pytanie, to, przy którym zły strzał kosztu
 - Przetestowany na razie na kilku przebiegach z Claude Haiku 5.5 w Claude Code.
 - Skill to instrukcja i skrypt, nie kłódka: model nadal może pominąć krok.
 
-Pełna dokumentacja po angielsku: [instrukcja](docs/productivity/prompt-me.md) i
-[frameworki oraz warunki jakości](docs/productivity/prompt-me-reference.md).
+Pełna dokumentacja po angielsku: [instrukcja](docs/guide.md) i
+[frameworki oraz warunki jakości](docs/reference.md).
 
 ## Licencja
 

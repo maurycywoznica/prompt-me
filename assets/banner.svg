@@ -19,7 +19,7 @@
     <text x="76" y="104" font-size="17" letter-spacing="3" fill="#8b949e">AGENT SKILL</text>
     <text x="72" y="208" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="92" font-weight="700" fill="#f0f3f6"><tspan fill="#ff8a3d">/</tspan>prompt-me</text>
     <text x="76" y="272" font-size="36" font-weight="600" fill="#f0f3f6">Stop prompting. Let it prompt you.</text>
-    <text x="76" y="322" font-size="20" fill="#8b949e">One question at a time · 10 frameworks · an independent check</text>
+    <text x="76" y="322" font-size="20" fill="#8b949e">One question at a time · prompt frameworks · an independent check</text>
 
     <!-- the question -->
     <rect x="768" y="62" width="440" height="132" rx="18" fill="#1b212b" stroke="#2f3743"/>

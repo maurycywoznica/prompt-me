@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Prompt Me</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+<h1>Prompt Me<span>.</span></h1>
+<nav aria-label="Tryb">
+<button id="start" aria-pressed="true">Zacznij wywiad</button>
+<button id="save" aria-pressed="false">Zapisz wynik</button>
+</nav>
+<label for="content">Co ma przygotować AI?</label>
+<textarea id="content" rows="6" placeholder="Np. scenariusz filmu na YouTube"></textarea>
+<p id="help">Skopiuj instrukcję z zadaniem i wklej ją do nowego czatu AI. Model poprowadzi wywiad.</p>
+<button id="action">Kopiuj do czatu</button>
+<output aria-live="polite"></output>
+</main>
+<script src="popup.js"></script>
+</html>

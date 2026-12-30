@@ -1,7 +1,7 @@
 {
-  "name": "maurycywoznica-skills",
-  "version": "0.1.0",
-  "description": "prompt-me: ask for a prompt and get interviewed first. One question at a time, 10 frameworks, and an independent check before you get it.",
+  "name": "prompt-me",
+  "version": "0.3.0",
+  "description": "prompt-me: ask for a prompt and get interviewed first. One question at a time, a fitting framework, and an independent check before you get it.",
   "author": {
     "name": "Maurycy Woźnica",
     "url": "https://github.com/maurycywoznica"
@@ -10,5 +10,5 @@
   "repository": "https://github.com/maurycywoznica/skills",
   "license": "MIT",
   "keywords": ["prompting", "prompt-engineering", "interview", "skills", "productivity"],
-  "skills": ["./skills/productivity/prompt-me"]
+  "skills": ["./skills/prompt-me"]
 }

@@ -25,3 +25,20 @@ what you have").
 
 What they know: small web design studio, client is a bakery, tone friendly but concrete,
 the email must list decisions, who does what and by when, under 200 words.
+
+## T4: a prompt whose topic is also a framework
+
+> Napisz mi prompt do scenariusza o tym, kiedy korzystać z frameworków promptowych.
+> Dołączę PDF w docelowym czacie. Użyj dwóch przykładów z PDF-a. Zakończ prośbą o opinię.
+
+Verify that the first delivery contains one complete copy block and a matching TXT.
+The prompt must retain the topic and two examples, without a catalogue, an explanation
+of how the prompt was built, internal field letters, a fabricated speaking rate or a
+different call to action. If the user changes the target to a chat without attachments,
+revisit source availability.
+
+## T5: independent parallel runs
+
+Start T4 in two sessions with the same requested short name. Give different target
+audiences. Verify separate directories, sources, reviews and exports. A response
+saying the prompt is ready for review does not count as a delivered prompt.

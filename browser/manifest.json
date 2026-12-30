@@ -1,0 +1,7 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Me",
+  "version": "0.3.0",
+  "description": "Przygotuj wywiad do czatu AI i zapisz gotowy prompt w pliku tekstowym.",
+  "action": {"default_title": "Prompt Me", "default_popup": "popup.html"}
+}

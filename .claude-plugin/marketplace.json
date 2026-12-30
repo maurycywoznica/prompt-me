@@ -4,13 +4,13 @@
     "name": "Maurycy Woźnica",
     "url": "https://github.com/maurycywoznica"
   },
-  "description": "Agent skills by Maurycy Woźnica.",
+  "description": "Prompt Me by Maurycy Woźnica.",
   "plugins": [
     {
-      "name": "maurycywoznica-skills",
+      "name": "prompt-me",
       "source": "./",
-      "version": "0.1.0",
-      "description": "Agent skills by Maurycy Woźnica. First one: prompt-me.",
+      "version": "0.3.0",
+      "description": "Prompt Me by Maurycy Woźnica.",
       "category": "productivity",
       "keywords": ["prompting", "skills"]
     }

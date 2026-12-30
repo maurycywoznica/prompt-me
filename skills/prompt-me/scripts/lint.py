@@ -582,7 +582,7 @@ def run(input_data: dict[str, Any]) -> dict[str, Any]:
         all_scope = list(segments) or [f["id"] for f in fields]
     else:
         full_text = input_data.get("body") or ""
-        parsed, styles = parse_prompt_sections(full_text, fields)
+        parsed, styles = parse_prompt_sections(remove_input_variables_block(full_text), fields)
         header_style = "none" if not styles else ("mixed" if len(styles) > 1 else next(iter(styles)))
         segments = {"body": full_text}
         all_scope = ["body"]

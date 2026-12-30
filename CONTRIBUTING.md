@@ -6,8 +6,8 @@ expected, with the agent and model you used. Remove anything private from the tr
 ## Layout
 
 ```
-skills/<category>/<skill>/   the skill, self-contained: this folder is what gets installed
-docs/<category>/             one guide per skill
+skills/prompt-me/   the skill, self-contained: this folder is what gets installed
+docs/                        guide and generated reference
 evals/                       test tasks, results and the gate test
 scripts/                     repo tooling
 ```

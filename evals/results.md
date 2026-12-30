@@ -11,7 +11,7 @@ Claude Haiku 5.5 in Claude Code, isolated runs ([turn.sh](turn.sh)), tasks from
   without asking.
 - No framework, no check.
 
-## With the skill, current version (2026-12-29)
+## With the skill, version 0.1.0 (2026-12-29)
 
 | Run | Questions before writing | Review rounds | Result |
 |---|---|---|---|
@@ -57,5 +57,59 @@ Before the rules and framework notes were translated from Polish, T1, T2 and T3 
 
 ## Not tested yet
 
-Sonnet and Opus, agents other than Claude Code, installs without subagents, and T1
-on the current version.
+Sonnet and Opus, installs without subagents, and T1 and T3 on version 0.3.0.
+
+## Three clients, one video prompt (2026-12-30)
+
+The shared opening request asked for a prompt for an approximately ten-minute video
+about using prompting frameworks. Follow-up answers varied. Two sessions wrote in
+the same directory and one later copied the decisions to a sibling directory.
+These traces diagnose workflow defects and cannot establish a model ranking.
+
+| Client | Observed behavior in the initial delivery | Regression to check |
+|---|---|---|
+| Codex | Delivered a link first. Treated editorial pacing as delegated. Reported self-review after invalid quotes. | Check decision sources and distinguish self-review from independent review. |
+| Antigravity | Identified the gap between a terminal installation and a chat audience. Delivered a link and review notes before the user asked for the text. | Verify the target environment and show the complete text on first delivery. |
+| Claude Code | Shared decisions with another run. Showed a version while review was pending and appended a full reference list. | Isolate runs, wait for the verdict, keep only necessary source material. |
+
+For a repeat, hold answers and attachments constant. Check first delivery, equality
+of the copy block and TXT, unsupported decisions and whether a fresh executor
+can work from the supplied inputs. Record review retries separately from edits.
+
+## Audit and fixes for 0.3.0 (2026-12-30)
+
+An interrupted T5 run and the three client sessions above were read back step by step.
+The runs below were made while fixing, so each used the version current at that moment.
+
+| Found | Fix |
+|---|---|
+| The model closed the interview itself and asked nothing. | Closing needs the person's words in `closed_quote`. |
+| It edited a prompt after a failed review and delivered it. | `deliver` refuses text without a passing review unless `--draft` is given. |
+| Its own guesses were recorded as "given" or "delegated". | Sources must start with `user:` or `file:`, and consent needs a quoted fragment. |
+| The hurry rule had been shortened in the rewrite. In T2 the model wrote with invented defaults and no question. | The rule and its table are back at the top of SKILL.md. |
+| After "enough" it pasted a prompt and skipped the review. | The remaining steps are listed in order. |
+| A file-cleaning task was recorded as `text` in 2 of 3 runs, so permissions and recovery were not asked for. | The instructions say when a task is `operational`. |
+| Whole reviews were rejected over form: a third real quote, a section name in an unused field. | Those no longer count. Every quote must still exist in the prompt. |
+| A run folder was created inside the skill's own folder, where writing was blocked. | `start` refuses to run there. |
+
+| Run | Asked first | Outcome |
+|---|---|---|
+| T5 B, marketing managers | yes, 2 questions | passed an independent review, 2 warnings |
+| T5 A, first-year students | yes, 2 questions | draft, labelled as not passed: the third review was rejected over form. The corrected gate accepts that review, which holds 3 real blockers |
+| T2, before the hurry rule came back | 0 of 1 | no review, said so |
+| T2, after | 10 of 10 | one run then skipped the review after "enough", which led to the ordered steps |
+| T2 with the ordered steps, "enough" | yes, 4 of 4 | 3 sent to a reviewer and delivered as labelled drafts with the gaps listed. The fourth could not save its files and delivered an unchecked draft, labelled as such |
+| T4 with a complete request, final version | yes, 1 question | passed an independent review, 4 warnings |
+
+Two more T2 runs had reached the review when this was written and are not counted.
+Smaller slips in the T4 run: English section headings in a Polish prompt, and the link
+pointed to `prompt.md` instead of `prompt.txt`.
+
+The two T5 sessions had the same requested name and kept separate folders, decisions and
+reviews.
+
+What the scripts cannot prove:
+
+- That a quote attributed to the person is real. The script checks its form, not the chat.
+- That a separate reviewer wrote `review.json`.
+- That the model ran the scripts at all.
