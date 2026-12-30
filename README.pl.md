@@ -15,13 +15,22 @@
   <a href="README.md">English</a>
 </p>
 
-## Najlepszy prompt masz już w głowie
+## Piszesz prompty, a wyniki dalej nie takie?
 
-Wiesz, czego chcesz. Trudniej zauważyć, czego nie powiedziałeś: dla kogo to jest, co nie może się
-wydarzyć, co zrobić, gdy brakuje danych. AI wypełni taką lukę domysłem, który brzmi równie pewnie
-jak fakt.
+Poprawiasz jedno zdanie, potem drugie, zaczynasz od nowa. Praca z AI miała oszczędzać czas,
+a zabiera go coraz więcej.
 
-Prompt Me znajduje te luki, zanim zaczną Cię kosztować.
+Zwykle nie chodzi o to, że źle piszesz. AI nie dostało wszystkiego, czego potrzebuje, i resztę
+zgadło: dla kogo to jest, co nie może się wydarzyć, co zrobić, gdy brakuje danych.
+
+**Odpowiedzią jest Prompt Me.** Mówisz, co chcesz zrobić, a on:
+
+1. **Zbiera od Ciebie to, co potrzebne do zadania.** Pyta po kolei i od razu podpowiada odpowiedź.
+2. **Dobiera framework, który najlepiej do niego pasuje.** Inny do maila, inny do scenariusza, inny
+   dla agenta, który działa na Twoich plikach. Wybiera z [gotowego zestawu](docs/reference.md).
+3. **Oddaje gotowy prompt.** Wklejasz go i wracasz do swojej pracy.
+
+Ty znasz swoje zadanie. Prompt Me wie, o co zapytać.
 
 ## Co zyskujesz
 
@@ -30,7 +39,7 @@ Prompt Me znajduje te luki, zanim zaczną Cię kosztować.
   Zgadzasz się? Piszesz „ok”.
 - **Mniej przykrych niespodzianek.** Gdy prompt dotyka plików, kont albo pieniędzy, ustalacie, co AI
   może zrobić samo, a gdzie ma się zatrzymać.
-- **Zero teorii promptowania.** Skill sam dobiera strukturę do zadania i nie zawraca Ci nią głowy.
+- **Zero teorii promptowania.** Nie musisz znać żadnego frameworka ani wiedzieć, który wybrać.
 - **Prompt po kontroli.** Tekst jest czytany jeszcze raz, jak przez kogoś obcego. W agentach, które
   umieją uruchomić drugiego, robi to niezależny recenzent.
 - **Gotowe do wklejenia.** Cały prompt w jednym bloku, w Twoim języku, z nazwanymi brakami.

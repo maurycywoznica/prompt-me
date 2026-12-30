@@ -20,13 +20,22 @@
 ![Python optional](https://img.shields.io/badge/python-optional-14181f)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-2ea043)
 
-## The best prompt is already in your head
+## Still not getting the results you want from your prompts?
 
-You know what you want. The hard part is noticing what you forgot to say: who it is for, what
-must never happen, what to do when something is missing. Leave that out and the AI fills the gap
-with a guess that sounds just as sure as a fact.
+You fix one sentence, then another, then start over. AI was supposed to save you time, and it
+keeps taking more of it.
 
-Prompt Me finds those gaps before they cost you anything.
+The problem is rarely how you write. The AI did not get everything it needs, so it guessed the
+rest: who it is for, what must never happen, what to do when something is missing.
+
+**Prompt Me is the answer.** Say what you want done, and it:
+
+1. **Collects what the task needs from you.** One question at a time, each with a suggested answer.
+2. **Picks the framework that fits the task best.** One for an email, another for a script, another
+   for an agent working on your files, all from a [built-in set](docs/reference.md).
+3. **Hands you a finished prompt.** Paste it and get back to your work.
+
+You know your task. Prompt Me knows what to ask.
 
 ## What you get
 
@@ -35,7 +44,7 @@ Prompt Me finds those gaps before they cost you anything.
   matters. Agree? Type "ok".
 - **Fewer nasty surprises.** If the prompt touches your files, accounts or money, it settles
   what the AI may do alone and where it must stop.
-- **No prompting theory.** It picks a structure that fits your task and keeps the jargon to itself.
+- **No prompting theory.** You don't need to know a single framework, or which one to choose.
 - **A prompt that has been checked.** It is reread as a stranger would read it. In agents that can
   start a second one, an independent reviewer does that.
 - **Ready to paste.** The whole prompt in one block, in your language, with open gaps named.
